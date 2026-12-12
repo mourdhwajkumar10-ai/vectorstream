@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <circle id="node" cx="0" cy="110" r="73" fill="#fff" stroke="#000" stroke-width="2"/>
+  </defs>
+  <g id="background">
+    <path fill="#fff" d="M0 110H1024V914H0Z"/>
+  </g>
+  <g id="connections" fill="none" stroke="#000" stroke-width="2">
+    <path d="M34 495H547"/>
+    <path d="M547 275H840V715H547Z"/>
+    <path d="M840 495H978"/>
+  </g>
+  <g id="direction-arrow">
+    <path fill="#000" d="M969 487 986 495 969 503 974 495Z"/>
+  </g>
+  <g id="nodes" font-size="22">
+    <use href="#node" x="181" y="385"/>
+    <use href="#node" x="400" y="385"/>
+    <use href="#node" x="693" y="166"/>
+    <use href="#node" x="693" y="605"/>
+  </g>
+  <g id="labels" fill="#000" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="400">
+    <text x="161" y="502">B<tspan dy="8" font-size="25">1</tspan></text>
+    <text x="380" y="502">B<tspan dy="8" font-size="25">2</tspan></text>
+    <text x="674" y="283">B<tspan dy="8" font-size="25">3</tspan></text>
+    <text x="674" y="722">B<tspan dy="8" font-size="25">4</tspan></text>
+  </g>
+</svg>

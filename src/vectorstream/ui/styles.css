@@ -1,0 +1,294 @@
+.gradio-container {
+    max-width: 1580px !important;
+    margin: 0 auto !important;
+}
+
+.vs-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 2px 12px 2px;
+    border-bottom: 1px solid var(--border-color-primary, #e2e8f0);
+    margin-bottom: 10px;
+}
+
+.vs-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.vs-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--body-text-color, #0f172a);
+}
+
+.vs-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+}
+
+.vs-sub {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    opacity: 0.78;
+    margin: 4px 0 0 0;
+    max-width: 78ch;
+}
+
+.vs-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.vs-metric-card {
+    background: var(--block-background-fill, #ffffff);
+    border: 1px solid var(--border-color-primary, #e2e8f0);
+    border-radius: 10px;
+    padding: 10px 12px;
+    min-width: 0;
+}
+
+.vs-metric-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.68;
+    margin-bottom: 4px;
+}
+
+.vs-metric-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-metric-val .vs-unit {
+    font-size: 0.78rem;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.vs-metric-sub {
+    font-size: 0.74rem;
+    opacity: 0.72;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.vs-idle { background: #e2e8f0; color: #334155; }
+.vs-live { background: #dbeafe; color: #1d4ed8; }
+.vs-done { background: #dcfce7; color: #15803d; }
+.vs-warn { background: #fef3c7; color: #b45309; }
+.vs-err  { background: #fee2e2; color: #b91c1c; }
+
+.vs-stage {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    height: min(60vh, 620px);
+    border-radius: 10px;
+    border: 1px solid var(--border-color-primary, #cbd5e1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 14px;
+    box-sizing: border-box;
+}
+
+.vs-grid {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+}
+
+.vs-grid-single {
+    grid-template-columns: 1fr;
+}
+
+.vs-grid-multi {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+
+.vs-card {
+    background: var(--block-background-fill, #ffffff);
+    border: 1px solid var(--border-color-primary, #cbd5e1);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vs-card-live {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.vs-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px 4px 11px;
+}
+
+.vs-card-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vs-idx {
+    display: inline-block;
+    padding: 1px 6px;
+    margin-right: 5px;
+    border-radius: 5px;
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.vs-card-stats {
+    font-size: 0.74rem;
+    opacity: 0.75;
+    padding: 0 11px 8px 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vs-card-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-top: 1px solid var(--border-color-primary, #e2e8f0);
+}
+
+.vs-card-stage-single {
+    min-height: 360px;
+    height: min(60vh, 620px);
+}
+
+.vs-card-stage-multi {
+    min-height: 250px;
+    height: 300px;
+}
+
+.vs-bg-white { background: #ffffff; }
+.vs-bg-dark { background: #0f172a; }
+.vs-bg-checker {
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.vs-svg-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vs-svg-inner svg {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+.vs-stage-empty {
+    text-align: center;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #64748b;
+    padding: 18px;
+    max-width: 44ch;
+    word-break: break-word;
+}
+
+.vs-bg-dark .vs-stage-empty {
+    color: #cbd5e1;
+}
+
+.vs-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2563eb;
+    display: inline-block;
+    animation: vsPulse 1s infinite ease-in-out;
+}
+
+@keyframes vsPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vs-pulse-dot {
+        animation: none;
+    }
+    .vs-card {
+        transition: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .vs-card-stage-single {
+        min-height: 300px;
+        height: 48vh;
+    }
+    .vs-card-stage-multi {
+        min-height: 220px;
+        height: 270px;
+    }
+}

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <marker id="probe-arrowhead" markerWidth="19" markerHeight="13" refX="17" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 19 7 0 13 5 7Z" fill="#000"/>
+    </marker>
+  </defs>
+  <g id="background">
+    <path d="M0 255H1024V769H0Z" fill="#fff"/>
+  </g>
+  <g id="epitaxial-layer">
+    <path d="M45 342H976V660H45Z" fill="#f8d3d2"/>
+  </g>
+  <g id="substrate">
+    <path d="M45 660H976V724H45Z" fill="#d26364"/>
+  </g>
+  <g id="nirtella-regions" fill="#5fbe8b" stroke="#171717" stroke-width="1">
+    <path d="M258 342H325V375C325 388 316 397 303 397H282C268 397 258 388 258 375Z"/>
+    <path d="M448 342H552V375C552 388 543 397 530 397H470C457 397 448 388 448 375Z"/>
+    <path d="M712 342H778V375C778 388 769 397 755 397H733C720 397 712 388 712 375Z"/>
+  </g>
+  <g id="pore-cavities" fill="#fff" stroke="#171717" stroke-width="1">
+    <path d="M234 342H258V375C258 388 268 397 282 397H303C316 397 325 388 325 375V342H352V420C352 432 356 440 365 446 379 456 388 472 388 490 388 530 345 562 292 562 239 562 195 530 195 490 195 472 204 456 218 446 228 440 234 432 234 420Z"/>
+    <path d="M684 342H712V375C712 388 720 397 733 397H755C769 397 778 388 778 375V342H806V420C806 432 810 440 819 446 833 456 841 472 841 490 841 530 798 562 744 562 691 562 648 530 648 490 648 472 657 456 671 446 680 440 684 432 684 420Z"/>
+  </g>
+  <g id="well-protection-layers" fill="#ff9295" stroke="#171717" stroke-width="1">
+    <path d="M45 342H234V375C234 388 225 397 211 397H45Z"/>
+    <path d="M45 397H211C225 397 234 388 234 375V420C234 432 228 440 218 445H45Z"/>
+    <path d="M352 342H448V375C448 388 439 397 426 397H374C361 397 352 388 352 375Z"/>
+    <path d="M552 342H684V375C684 388 675 397 661 397H574C561 397 552 388 552 375Z"/>
+    <path d="M352 375C352 388 361 397 374 397H426C439 397 448 388 448 375V420C448 432 455 445 470 445H530C543 445 552 432 552 420V375C552 388 561 397 574 397H661C675 397 684 388 684 375V420C684 432 680 440 671 445H365C356 440 352 432 352 420Z"/>
+    <path d="M806 342H976V397H828C815 397 806 388 806 375Z"/>
+    <path d="M806 375C806 388 815 397 828 397H976V445H828C815 445 806 432 806 420Z"/>
+  </g>
+  <g id="surface-contacts" fill="#777" stroke="#333" stroke-width="1">
+    <path d="M382 335H420V342H382Z"/>
+    <path d="M480 335H518V342H480Z"/>
+  </g>
+  <g id="nmos-and-pmos-contacts" fill="#5fbe8b" stroke="#222" stroke-width="1">
+    <path d="M360 342H390V347C390 352 387 355 382 355H368C363 355 360 352 360 347Z"/>
+    <path d="M410 342H439V347C439 352 436 355 431 355H417C412 355 410 352 410 347Z"/>
+    <path d="M460 342H490V347C490 352 487 355 482 355H468C463 355 460 352 460 347Z"/>
+    <path d="M508 342H538V347C538 352 535 355 530 355H516C511 355 508 352 508 347Z"/>
+  </g>
+  <g id="nucleotide-pocket">
+    <path d="M277 342H305V347C305 352 302 355 297 355H285C280 355 277 352 277 347Z" fill="#2d8c58" stroke="#161616" stroke-width="1"/>
+    <path d="M730 342H759V347C759 352 756 355 751 355H738C733 355 730 352 730 347Z" fill="#2d8c58" stroke="#161616" stroke-width="1"/>
+  </g>
+  <g id="depletion-region-boundary">
+    <path d="M732 397C714 450 690 500 640 538 630 545 620 530 603 520 590 511 580 512 567 515 551 520 540 512 536 500" fill="none" stroke="#222" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="1"/>
+  </g>
+  <g id="rna-transcriptional-unit-boundaries" fill="none" stroke="#222" stroke-dasharray="4 4" stroke-width="1">
+    <path d="M284 399C288 450 290 500 294 550 295 570 300 580 307 592 312 600 320 600 325 607 331 616 339 616 347 614 356 612 360 620 365 630 370 640 375 640 378 650 380 660 386 664 392 657 400 650 395 640 400 628 404 616 408 604 416 610 422 614 428 616 432 606 436 596 443 592 451 593"/>
+    <path d="M305 399C325 430 345 456 370 475 383 484 399 490 410 488 416 487 420 475 425 477 430 479 430 490 437 490 444 490 443 470 450 470 457 470 462 488 475 493"/>
+    <path d="M385 515C395 520 395 535 404 535 412 535 416 529 425 535 432 540 440 546 440 555 440 562 435 568 438 574 450 571 465 572 480 573"/>
+    <path d="M480 580C475 592 472 608 475 620 477 628 480 640 488 642 496 644 501 637 510 639 520 640 525 650 533 657 540 650 545 644 538 636 533 630 536 622 529 616 523 610 520 600 511 599 504 598 500 602 496 599"/>
+  </g>
+  <g id="regional-probe">
+    <path d="M610 265 406 765" fill="none" stroke="#000" marker-end="url(#probe-arrowhead)" stroke-width="2"/>
+  </g>
+  <g id="labels" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#080808">
+    <text x="291" y="284" text-anchor="middle" data-ocr="NVELL DIODE"><tspan x="291">NVELL</tspan><tspan x="291" dy="23">DIODE</tspan></text>
+    <text x="445" y="284" text-anchor="middle" data-ocr="TRANSISTORS NMOS"><tspan x="445">TRANSISTORS</tspan><tspan x="404" dy="23">NMOS</tspan></text>
+    <text x="502" y="284" text-anchor="middle" data-ocr="PMOS">PMOS</text>
+    <text x="749" y="284" text-anchor="middle" data-ocr="NVELL DIODE"><tspan x="749">NVELL</tspan><tspan x="749" dy="23">DIODE</tspan></text>
+    <text x="130" y="388" text-anchor="middle" data-ocr="PWELL">PWELL</text>
+    <text x="110" y="439" text-anchor="middle" data-ocr="DEEP PWELL">DEEP PWELL</text>
+    <text x="400" y="388" text-anchor="middle" data-ocr="PWELL">PWELL</text>
+    <text x="500" y="388" text-anchor="middle" data-ocr="NWELL">NWELL</text>
+    <text x="604" y="388" text-anchor="middle" data-ocr="PWELL">PWELL</text>
+    <text x="498" y="440" text-anchor="middle" data-ocr="DEEP">DEEP</text>
+    <text x="575" y="440" text-anchor="middle" data-ocr="PWELL">PWELL</text>
+    <text x="744" y="528" text-anchor="middle" data-ocr="DEPLETION REGION"><tspan x="744">DEPLETION</tspan><tspan x="744" dy="19">REGION</tspan></text>
+    <text x="75" y="647" data-ocr="Epitaxial Layer P-">Epitaxial Layer P-</text>
+    <text x="84" y="688" data-ocr="Substrate P++">Substrate P++</text>
+    <text x="505" y="467" font-size="22" data-ocr="h">h</text>
+    <text x="485" y="504" font-size="22" data-ocr="e">e</text>
+    <text x="526" y="494" font-size="22" data-ocr="e">e</text>
+    <text x="468" y="554" font-size="22" data-ocr="h">h</text>
+    <text x="490" y="584" font-size="22" data-ocr="e">e</text>
+    <text x="450" y="602" font-size="22" data-ocr="e">e</text>
+    <text x="473" y="635" font-size="22" data-ocr="h">h</text>
+  </g>
+</svg>

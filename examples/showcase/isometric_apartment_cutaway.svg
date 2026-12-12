@@ -1,0 +1,549 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="floorShade" cx="65%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#c8c8c6"/>
+      <stop offset=".6" stop-color="#b5b5b3"/>
+      <stop offset="1" stop-color="#929290"/>
+    </radialGradient>
+    <linearGradient id="wallShade" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d0d0ce"/>
+      <stop offset=".55" stop-color="#bdbdbb"/>
+      <stop offset="1" stop-color="#a5a5a3"/>
+    </linearGradient>
+    <linearGradient id="roomShade" x1="0" y1="0" x2="1" y2=".3">
+      <stop stop-color="#d5d5d3"/>
+      <stop offset=".6" stop-color="#bdbdbb"/>
+      <stop offset="1" stop-color="#8d8d8b"/>
+    </linearGradient>
+    <linearGradient id="bedLight" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b5b5b3"/>
+      <stop offset=".2" stop-color="#e0e0de"/>
+      <stop offset=".55" stop-color="#e8e8e6"/>
+      <stop offset=".9" stop-color="#c4c4c2"/>
+      <stop offset="1" stop-color="#a3a3a1"/>
+    </linearGradient>
+    <linearGradient id="upholstery" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d9d9d7"/>
+      <stop offset=".5" stop-color="#c4c4c2"/>
+      <stop offset="1" stop-color="#9d9d9b"/>
+    </linearGradient>
+    <linearGradient id="chairLight" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eeeeec"/>
+      <stop offset=".55" stop-color="#d4d4d2"/>
+      <stop offset="1" stop-color="#a4a4a2"/>
+    </linearGradient>
+    <linearGradient id="sofaShade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d5d5d3"/>
+      <stop offset=".65" stop-color="#c4c4c2"/>
+      <stop offset="1" stop-color="#a0a09e"/>
+    </linearGradient>
+    <linearGradient id="sofaSide" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8e8e8c"/>
+      <stop offset=".5" stop-color="#b9b9b7"/>
+      <stop offset="1" stop-color="#d0d0ce"/>
+    </linearGradient>
+    <linearGradient id="slatShade" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a5a5a3"/>
+      <stop offset=".5" stop-color="#c5c5c3"/>
+      <stop offset="1" stop-color="#b9b9b7"/>
+    </linearGradient>
+    <radialGradient id="lightPool">
+      <stop stop-color="#eeeeec" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#eeeeec" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="woodBoards" width="12" height="72" patternUnits="userSpaceOnUse" x="0" y="128">
+      <path d="M0 0V72" fill="none" stroke="#8d8d8b" stroke-width="1" opacity=".45"/>
+      <path d="M3 4V29M8 35V65" fill="none" stroke="#e1e1df" stroke-width="1" opacity=".4"/>
+      <path d="M0 41H12M0 42H12" fill="none" stroke="#9c9c9a" stroke-width="1" opacity=".25"/>
+    </pattern>
+    <pattern id="smallFloor" width="18" height="18" patternUnits="userSpaceOnUse" x="0" y="128">
+      <path d="M0 18V0H18" fill="none" stroke="#9c9c9a" stroke-width="1" opacity=".35"/>
+      <path d="M3 2V15M7 2V15M11 2V15M15 2V15" fill="none" stroke="#e0e0de" stroke-width="1" opacity=".3"/>
+    </pattern>
+    <pattern id="diagonalBoards" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="matrix(0.913545457642601 0.4067366430758 -0.4067366430758 0.913545457642601 52 11)" x="0" y="128">
+      <path d="M0 0H12V12" fill="none" stroke="#8e8e8c" stroke-width="1" opacity=".4"/>
+      <path d="M4 1V11" fill="none" stroke="#e0e0de" stroke-width="1" opacity=".3"/>
+    </pattern>
+    <pattern id="crossword" width="16" height="16" patternUnits="userSpaceOnUse" x="0" y="128">
+      <path d="M0 0H12V4H4V8H10V12H0M16 0V8H12M16 12H8M4 16V12" fill="none" stroke="#8b8b89" stroke-width="1" opacity=".65"/>
+    </pattern>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="smallShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="openingShape" d="M425 216H806L835 434C925 460 992 540 996 625 1002 712 950 787 870 820 800 850 720 830 666 789 633 764 616 735 608 700L590 714H333L333 781H110L57 740 121 349H361L420 302Z"/>
+    <path id="floorShape" d="M440 228H792L810 350 794 444C884 460 950 530 960 610 972 690 925 758 855 789 789 819 720 800 670 760 640 736 624 701 616 666L602 680H326L330 360H370L435 310Z"/>
+    <path id="bedroomFloor" d="M123 470H312L295 722H78Z"/>
+    <path id="bedShadowShape" d="M191 580 270 580 264 720 170 720 180 600Z"/>
+    <path id="livingFloorShape" d="M650 456H792L782 540 820 550 860 621 860 700 800 760 750 777 700 750 650 700 640 650Z"/>
+    <path id="stairTread" d="M0 128H12L11 140H1Z"/>
+    <path id="bedSpiral" d="M0 128C-4 125-8 128-8 133-9 138-4 141 0 139 3 137 3 133 0 132-3 130-5 133-3 135" fill="none" stroke="#8c8c89" stroke-width="1"/>
+  </defs>
+
+  <g id="background">
+    <path d="M0 128H1024V896H0Z" fill="#202020"/>
+  </g>
+
+  <g id="building-shadow">
+    <use href="#openingShape" fill="#000" opacity=".7" filter="url(#softShadow)" transform="translate(0 8)"/>
+  </g>
+
+  <g id="facade-underlay">
+    <use href="#openingShape" fill="#bebebc"/>
+    <path d="M121 361 365 361 428 310 432 228H792L820 444C910 470 976 540 980 625 985 704 936 772 862 805 797 834 725 816 674 777 641 752 625 720 616 686L600 700H326L326 768H118L70 737Z" fill="#a2a2a0"/>
+    <path d="M121 361H365L428 310 432 228H792L820 444C910 470 976 540 980 625 985 704 936 772 862 805 797 834 725 816 674 777 641 752 625 720 616 686L600 700H326L326 768H118L70 737Z" fill="url(#diagonalBoards)"/>
+  </g>
+
+  <g id="forecourt">
+    <use href="#floorShape" fill="url(#floorShade)"/>
+    <use href="#floorShape" fill="url(#woodBoards)"/>
+    <path d="M797 456C884 480 944 545 950 620 956 690 912 750 850 780 789 809 724 789 678 750 650 727 633 696 625 666L612 680C624 720 640 750 670 775 720 816 789 835 855 805 925 774 972 704 966 625 960 540 890 465 810 444Z" fill="#c6c6c4"/>
+    <path d="M797 456C884 480 944 545 950 620 956 690 912 750 850 780 789 809 724 789 678 750 650 727 633 696 625 666L612 680C624 720 640 750 670 775 720 816 789 835 855 805 925 774 972 704 966 625 960 540 890 465 810 444Z" fill="url(#diagonalBoards)"/>
+    <path d="M810 444 797 496 786 540 820 550 860 621 860 700 800 760 750 777 700 750 650 700 640 650 626 666 612 680 608 700 620 730 640 750 666 789 700 810 720 780 750 777 800 760 860 700 860 621 820 550 786 540Z" fill="#bdbdbb"/>
+    <path d="M810 444 797 496 786 540 820 550 860 621 860 700 800 760 750 777 700 750 650 700 640 650 626 666 612 680 608 700 620 730 640 750 666 789 700 810 720 780 750 777 800 760 860 700 860 621 820 550 786 540Z" fill="url(#diagonalBoards)"/>
+    <path d="M800 496C884 520 936 580 936 644 936 702 900 750 846 775 790 800 730 780 688 744 660 721 644 692 636 666" fill="none" stroke="#d0d0ce" stroke-width="10"/>
+    <path d="M800 496C884 520 936 580 936 644 936 702 900 750 846 775 790 800 730 780 688 744 660 721 644 692 636 666" fill="none" stroke="#a4a4a2" stroke-width="1"/>
+    <path d="M888 485C944 525 976 580 976 633 976 686 950 732 910 763L870 700 860 621 820 550 866 565 900 520Z" fill="#30302f"/>
+    <path d="M888 485C944 525 976 580 976 633 976 686 950 732 910 763" fill="none" stroke="#b8b8b6" stroke-width="2"/>
+    <path d="M720 780 700 810 714 816 730 786Z" fill="#d0d0ce"/>
+    <path d="M800 760 810 780 824 776 814 754Z" fill="#c9c9c7"/>
+    <path d="M860 700 880 710 888 696 860 688Z" fill="#c7c7c5"/>
+    <path d="M860 621 880 620 880 610 854 610Z" fill="#c7c7c5"/>
+    <path d="M820 550 830 560 840 550 866 565 900 520 888 509 866 550Z" fill="#c7c7c5"/>
+    <path d="M720 780 730 786 714 816 700 810Z" fill="#c7c7c5"/>
+  </g>
+
+  <g id="interiorubicatories">
+    <path d="M440 228H792L810 350H470L435 310Z" fill="#c3c3c1"/>
+    <path d="M440 228H492L490 310 470 350 435 310Z" fill="#d0d0ce"/>
+    <path d="M492 228H570L570 350H470L490 310Z" fill="#bdbdbb"/>
+    <path d="M570 228H792L810 350H570Z" fill="#b9b9b7"/>
+    <path d="M570 228H792L810 350H570Z" fill="url(#woodBoards)" opacity=".6"/>
+    <path d="M492 228 490 310 470 350M570 228V350M610 228 608 350M644 228 632 350M686 228 666 350M696 228 676 350" fill="none" stroke="#9f9f9d" stroke-width="1"/>
+    <path d="M492 228 490 310 470 350" fill="none" stroke="#dededc" stroke-width="1"/>
+    <path d="M570 228 550 250 550 300 570 300Z" fill="#8e8e8c"/>
+    <path d="M570 228 550 250 550 300 570 300Z" fill="url(#diagonalBoards)"/>
+    <path d="M792 228 760 298 770 350H810Z" fill="#777775"/>
+    <path d="M792 228 760 298 770 350 780 350 780 280Z" fill="#a0a09e"/>
+    <path d="M780 280 790 260 800 350H780Z" fill="#b0b0ae"/>
+    <path d="M780 280 790 260 800 350" fill="none" stroke="#d0d0ce" stroke-width="1"/>
+    <path d="M440 228H492L490 310 470 350 435 310Z" fill="url(#smallFloor)"/>
+    <path d="M440 228 435 310 470 350 490 310 492 228" fill="none" stroke="#d5d5d3" stroke-width="1"/>
+    <path d="M470 350 490 310H550L570 350Z" fill="#c9c9c7"/>
+    <path d="M470 350 490 310H550L570 350Z" fill="url(#smallFloor)"/>
+    <path d="M570 350H810L796 365H560Z" fill="#a4a4a2"/>
+    <path d="M570 350H610V338H570Z" fill="#d0d0ce"/>
+    <path d="M610 350V328H660V350Z" fill="#b8b8b6"/>
+    <path d="M610 338H660M610 344H660M620 328V350M640 328V350" fill="none" stroke="#929290" stroke-width="1"/>
+    <path d="M660 350V304L666 298H760L770 350Z" fill="#777775"/>
+    <path d="M666 300H760L764 344H668Z" fill="url(#sofaShade)"/>
+    <path d="M670 302H750V340H670Z" fill="#c9c9c7"/>
+    <path d="M670 302H750M670 302 670 340M670 340H750" fill="none" stroke="#e0e0de" stroke-width="1"/>
+    <path d="M750 302 760 300 764 340 750 340Z" fill="#b0b0ae"/>
+    <path d="M750 302 760 300 764 340 750 340Z" fill="url(#smallFloor)"/>
+    <path d="M750 302 750 340M670 340 750 340" fill="none" stroke="#8e8e8c" stroke-width="1"/>
+    <path d="M750 302C744 303 744 312 747 321L750 330 760 330 760 302Z" fill="#b4b4b2"/>
+    <path d="M760 302 768 300 772 325 764 330Z" fill="#a4a4a2"/>
+    <path d="M760 302 768 300 772 325 764 330Z" fill="url(#smallFloor)"/>
+    <path d="M666 300 662 306 664 344 668 348 668 304Z" fill="#a0a09e"/>
+    <path d="M570 350H810L796 365H560Z" fill="#c8c8c6"/>
+    <path d="M570 350H810L796 365H560Z" fill="url(#smallFloor)"/>
+  </g>
+
+  <g id="upper-bathrooms">
+    <path d="M444 238H484V280H444Z" fill="#c9c9c7"/>
+    <path d="M444 238H484V280H444Z" fill="url(#smallFloor)"/>
+    <path d="M444 280H484L470 300H444Z" fill="#b4b4b2"/>
+    <path d="M444 280H484L470 300H444Z" fill="url(#smallFloor)"/>
+    <path d="M462 243V260" fill="none" stroke="#8c8c8a" stroke-width="1"/>
+    <path d="M459 243Q462 240 465 243L464 246H460Z" fill="#b1b1af" stroke="#8c8c8a" stroke-width="1"/>
+    <path d="M456 263C456 256 470 256 470 263 470 272 456 272 456 263Z" fill="#e0e0de" stroke="#b4b4b2" stroke-width="1"/>
+    <path d="M458 262Q462 258 468 262 466 268 460 266Z" fill="#c5c5c3"/>
+    <path d="M460 280V285M458 280H462M470 280V285M468 280H472" fill="none" stroke="#8c8c8a" stroke-width="1"/>
+    <path d="M480 280V288M476 284 480 288 484 284" fill="none" stroke="#9a9a98" stroke-width="1"/>
+    <path d="M500 304C500 297 516 297 518 304L518 320H500Z" fill="#d0d0ce" stroke="#a9a9a7" stroke-width="1"/>
+    <path d="M500 318C500 312 516 312 516 318L514 332C512 339 504 338 502 332Z" fill="#e0e0de"/>
+    <path d="M504 320C506 316 512 318 512 322L512 330C510 334 506 332 504 328Z" fill="#8d8d8b"/>
+    <path d="M504 324 512 324 512 328 506 328Z" fill="#b8b8b6"/>
+    <path d="M532 302Q546 296 560 302L558 348H534Z" fill="#8b8b89"/>
+    <path d="M536 304H556L554 346H538Z" fill="#b5b5b3"/>
+    <path d="M536 304H556L554 346H538Z" fill="url(#smallFloor)"/>
+    <path d="M532 302 536 304 538 346 534 348Z" fill="#d0d0ce"/>
+    <path d="M556 302 560 302 558 348 554 346Z" fill="#a0a09e"/>
+    <path d="M540 320H552L550 330H542Z" fill="#d0d0ce"/>
+    <path d="M542 330H550L552 340 548 344 542 340Z" fill="#c4c4c2"/>
+    <path d="M540 320 542 330M552 320 550 330" fill="none" stroke="#777775" stroke-width="1"/>
+    <path d="M504 322C504 320 508 320 508 322 508 324 504 324 504 322Z" fill="#f3f3f1"/>
+  </g>
+
+  <g id="upper-hallway">
+    <path d="M370 360 435 310 470 350 470 432 380 456Z" fill="url(#roomShade)"/>
+    <path d="M370 360 435 310 440 392 380 456Z" fill="#c4c4c2"/>
+    <path d="M380 456 440 392 470 432 470 456Z" fill="#bdbdbb"/>
+    <path d="M370 360 435 310 440 392 380 456Z" fill="url(#woodBoards)" opacity=".6"/>
+    <path d="M380 456 440 392 470 432 470 456Z" fill="url(#crossword)"/>
+    <path d="M370 360 380 456 440 392 435 310Z" fill="none" stroke="#a7a7a5" stroke-width="1"/>
+    <path d="M380 456 470 456 470 432" fill="none" stroke="#a3a3a1" stroke-width="1"/>
+    <path d="M370 360 435 310 440 320 376 370Z" fill="#d0d0ce"/>
+    <path d="M435 310 470 350 470 432 440 392Z" fill="#b0b0ae"/>
+    <path d="M435 310 470 350 470 432 440 392Z" fill="url(#diagonalBoards)"/>
+    <path d="M390 396 398 392 400 394 392 399Z" fill="#8b8b89"/>
+    <path d="M390 396 392 399 400 394" fill="none" stroke="#d7d7d5" stroke-width="1"/>
+    <path d="M484 375 518 356 518 456H484Z" fill="url(#roomShade)"/>
+    <path d="M484 375 518 356 518 456H484Z" fill="url(#woodBoards)" opacity=".6"/>
+    <path d="M484 375 518 356 518 375Z" fill="#8f8f8d"/>
+    <path d="M484 375H518L518 456H484Z" fill="#b4b4b2" opacity=".35"/>
+    <path d="M484 375H518V456" fill="none" stroke="#a4a4a2" stroke-width="1"/>
+    <path d="M484 404H492V406H484Z" fill="#777775"/>
+    <path d="M484 404 488 402 488 408 484 406Z" fill="#c6c6c4"/>
+  </g>
+
+  <g id="large-hall-floor">
+    <use href="#floorShape" fill="url(#floorShade)"/>
+    <use href="#floorShape" fill="url(#woodBoards)"/>
+    <path d="M123 470H312L305 538 250 538 220 488 203 488 230 538 210 580 150 580 138 530 110 530Z" fill="#bdbdbb"/>
+    <path d="M123 470H312L305 538 250 538 220 488 203 488 230 538 210 580 150 580 138 530 110 530Z" fill="url(#diagonalBoards)"/>
+    <path d="M123 470 150 580 138 530 110 530Z" fill="#c7c7c5"/>
+    <path d="M150 580 210 580 230 538 250 538 305 538 295 722H78Z" fill="url(#roomShade)"/>
+    <path d="M150 580 210 580 230 538 250 538 305 538 295 722H78Z" fill="url(#smallFloor)"/>
+    <path d="M250 538H305L295 722H250L260 580Z" fill="#b5b5b3" opacity=".45"/>
+    <path d="M250 538H305L295 722H250L260 580Z" fill="url(#crossword)"/>
+    <path d="M123 470 110 530H138L150 580 138 530 110 530" fill="none" stroke="#a3a3a1" stroke-width="1"/>
+    <path d="M150 580 138 530 110 530 78 722" fill="none" stroke="#b0b0ae" stroke-width="1"/>
+    <path d="M203 488 220 488 250 538 230 538Z" fill="#d0d0ce"/>
+    <path d="M203 488 220 488 250 538 230 538Z" fill="url(#smallFloor)"/>
+    <path d="M250 538 305 538 312 470 250 470Z" fill="#a8a8a6" opacity=".35"/>
+    <path d="M250 538 305 538" fill="none" stroke="#8e8e8c" stroke-width="1"/>
+    <path d="M291 514 300 514 300 516 292 516Z" fill="#777775"/>
+    <path d="M291 514 294 512 294 518 291 516Z" fill="#c6c6c4"/>
+    <path d="M123 470H312L305 482H121Z" fill="#c9c9c7"/>
+    <path d="M123 470H312L305 482H121Z" fill="url(#smallFloor)"/>
+    <path d="M312 470 305 538 295 722 310 740 333 781 333 712 326 660 333 480Z" fill="#bdbdbb"/>
+    <path d="M312 470 305 538 295 722 310 740 333 781 333 712 326 660 333 480Z" fill="url(#diagonalBoards)"/>
+    <path d="M58 740 110 470H123L78 722 295 722 310 740 333 781H110Z" fill="#b5b5b3"/>
+    <path d="M58 740 110 470H123L78 722 295 722 310 740 333 781H110Z" fill="url(#diagonalBoards)"/>
+    <path d="M130 744H250L270 770H152Z" fill="#d0d0ce"/>
+    <path d="M130 744H250L270 770H152Z" fill="url(#smallFloor)"/>
+    <path d="M152 746H174L170 754H150Z" fill="#8b8b89"/>
+    <path d="M158 746H170L168 754H156Z" fill="#b6b6b4"/>
+    <path d="M130 744 152 770H270" fill="none" stroke="#a1a19f" stroke-width="1"/>
+  </g>
+
+  <g id="bedroom-wardrobe">
+    <path d="M123 392 258 358 250 456 118 456Z" fill="#a8a8a6"/>
+    <path d="M130 390 256 360 250 456 122 456Z" fill="#d0d0ce"/>
+    <path d="M130 390 256 360 250 456 122 456Z" fill="url(#woodBoards)"/>
+    <path d="M130 390 256 360 250 400 150 410Z" fill="url(#roomShade)"/>
+    <path d="M130 390 150 410 150 456H122Z" fill="#d8d8d6"/>
+    <path d="M150 410 250 400 250 456H150Z" fill="#bdbdbb"/>
+    <path d="M150 410 250 400 250 456H150Z" fill="url(#crossword)"/>
+    <path d="M150 410 250 400 250 456" fill="none" stroke="#a9a9a7" stroke-width="1"/>
+    <path d="M250 400 256 360 250 456H246Z" fill="#a4a4a2"/>
+    <path d="M122 456H250L248 462H120Z" fill="#a4a4a2"/>
+    <path d="M122 456H250L248 462H120Z" fill="url(#smallFloor)"/>
+    <path d="M160 410 180 408 196 450 176 454Z" fill="#a0a09e"/>
+    <path d="M160 410 180 408 196 450 176 454Z" fill="url(#diagonalBoards)"/>
+    <path d="M178 424C170 420 170 434 176 440 182 446 190 440 188 434 186 428 182 426 178 424Z" fill="#c9c9c7" stroke="#a1a19f" stroke-width="1"/>
+    <path d="M190 432C198 428 210 432 210 439 210 446 198 450 192 444 188 440 188 436 190 432Z" fill="#d4d4d2" stroke="#a1a19f" stroke-width="1"/>
+    <path d="M196 434C202 432 207 436 206 440 204 444 198 444 196 440Z" fill="#b2b2b0"/>
+    <path d="M200 434 200 442" fill="none" stroke="#e0e0de" stroke-width="1"/>
+    <path d="M220 390 240 388 248 400 228 402Z" fill="#b4b4b2"/>
+    <path d="M222 392 242 392M224 396 244 396M228 400 246 400M228 388 234 402M234 388 240 402M240 388 246 400" fill="none" stroke="#8f8f8d" stroke-width="1"/>
+    <path d="M130 430 150 430 150 432 130 432Z" fill="#a0a09e"/>
+    <path d="M150 430C156 426 164 430 164 436 164 442 156 444 150 440Z" fill="#e4e4e2"/>
+    <path d="M154 432C158 430 161 433 160 436 160 440 155 440 154 436Z" fill="#b9b9b7"/>
+    <path d="M156 432 156 437" fill="none" stroke="#e9e9e7" stroke-width="1"/>
+  </g>
+
+  <g id="lower-hall">
+    <path d="M333 480H604L610 644H326Z" fill="url(#roomShade)"/>
+    <path d="M333 480H604L600 530 484 530 484 520 456 514 432 530 370 530 370 480Z" fill="#c4c4c2"/>
+    <path d="M333 480H604L600 530 484 530 484 520 456 514 432 530 370 530 370 480Z" fill="url(#diagonalBoards)"/>
+    <path d="M333 480 370 480 370 530 432 530 456 514 484 520 484 530 600 530 610 644H326Z" fill="#c4c4c2"/>
+    <path d="M333 480 370 480 370 530 432 530 456 514 484 520 484 530 600 530 610 644H326Z" fill="url(#woodBoards)"/>
+    <path d="M600 530 604 480 610 644H600Z" fill="#777775"/>
+    <path d="M600 530 600 644 610 644 604 480Z" fill="#a0a09e"/>
+    <path d="M370 480 370 530 432 530 456 514 484 520 484 530 600 530" fill="none" stroke="#a0a09e" stroke-width="1"/>
+    <path d="M333 480 326 644H610L604 480Z" fill="none" stroke="#a0a09e" stroke-width="1"/>
+    <path d="M412 514 422 512 422 514 413 516Z" fill="#7e7e7c"/>
+    <path d="M412 512 416 512 416 516 412 516Z" fill="#d0d0ce"/>
+    <path d="M484 520 512 520 512 560 484 560Z" fill="#d0d0ce"/>
+    <path d="M484 520 488 522 488 556 512 556 512 560 484 560Z" fill="#a0a09e"/>
+    <path d="M512 520 516 516 516 556 512 560Z" fill="#a4a4a2"/>
+    <path d="M516 530H594V560H516Z" fill="#777775"/>
+    <path d="M520 532H590V558H520Z" fill="#b5b5b3"/>
+    <path d="M520 532H590V558H520Z" fill="url(#woodBoards)"/>
+    <path d="M520 532H590V558H520Z" fill="none" stroke="#8b8b89" stroke-width="1"/>
+    <path d="M520 532H524V556H520Z" fill="#d0d0ce"/>
+    <path d="M580 532H590V558H580Z" fill="#8d8d8b"/>
+    <path d="M582 536H588V554H582Z" fill="#b5b5b3"/>
+    <path d="M516 560H596V572H516Z" fill="#8b8b89"/>
+    <path d="M516 560H596V564H516Z" fill="#d0d0ce"/>
+    <path d="M520 564V570M528 564V570M536 564V570M544 564V570M552 564V570M560 564V570M568 564V570M576 564V570M584 564V570M592 564V570" fill="none" stroke="#c6c6c4" stroke-width="3"/>
+    <path d="M516 572H596" fill="none" stroke="#d0d0ce" stroke-width="1"/>
+    <path d="M512 520 516 516 516 560 512 560Z" fill="#a0a09e"/>
+    <path d="M432 530 456 514 480 520 480 556 440 556Z" fill="#a0a09e"/>
+    <path d="M440 536 456 530 480 536 480 556 440 556Z" fill="#d0d0ce"/>
+    <path d="M440 536 456 530 480 536 480 556 440 556Z" fill="url(#smallFloor)"/>
+    <path d="M432 530 440 536 440 556 432 548Z" fill="#b4b4b2"/>
+    <path d="M440 536 456 530 480 536 480 556 440 556Z" fill="url(#smallFloor)"/>
+    <path d="M456 530V550L440 556M456 550 480 556" fill="none" stroke="#a0a09e" stroke-width="1"/>
+    <path d="M456 540 460 540 460 542 456 542Z" fill="#8b8b89"/>
+    <path d="M350 618H364L370 644H350Z" fill="#a0a09e"/>
+    <path d="M350 618 356 618 362 644H350Z" fill="#bdbdbb"/>
+    <path d="M326 644H610L612 664H318Z" fill="#c7c7c5"/>
+    <path d="M326 644H610L612 664H318Z" fill="url(#smallFloor)"/>
+    <path d="M318 664H612L600 680H326Z" fill="#a0a09e"/>
+    <path d="M326 664H600L600 680H326Z" fill="url(#diagonalBoards)"/>
+    <path d="M326 664 360 710H333L318 664Z" fill="#b0b0ae"/>
+    <path d="M360 710H400V700H360Z" fill="#a0a09e"/>
+    <path d="M400 680H560L568 690H400Z" fill="#d0d0ce"/>
+    <path d="M400 690H568V710H400Z" fill="#b4b4b2"/>
+    <path d="M400 700H568V710H400Z" fill="#a0a09e"/>
+    <path d="M560 680 600 664 600 700 568 710V690Z" fill="#a0a09e"/>
+    <path d="M600 664 612 664 600 700Z" fill="#5e5e5c"/>
+    <path d="M600 700 610 700 600 714 590 714Z" fill="#d0d0ce"/>
+  </g>
+
+  <g id="living-room-rug">
+    <path d="M190 580 270 580 264 720 170 720 180 600Z" fill="#666664" opacity=".5"/>
+    <path d="M192 580 266 582 260 716 176 716 184 600Z" fill="#bdbdba"/>
+    <path d="M194 584 262 586 256 710 180 710 188 602Z" fill="url(#upholstery)"/>
+    <path d="M194 584 262 586 256 710 180 710 188 602Z" fill="url(#smallFloor)" opacity=".45"/>
+    <path d="M194 584C200 580 206 580 212 584L202 700C200 708 194 712 186 708L180 704Z" fill="#d4d4d1"/>
+    <path d="M216 584C222 580 230 582 234 586L224 702C222 710 214 714 206 708L202 702Z" fill="#d8d8d5"/>
+    <path d="M238 586C244 582 252 584 256 588L248 704C246 712 238 714 230 708L224 702Z" fill="#d4d4d1"/>
+    <path d="M194 586 184 700M214 588 204 700M236 588 226 700M256 590 248 702" fill="none" stroke="#a4a4a1" stroke-width="1"/>
+    <path d="M192 580 188 600 180 704Q190 716 200 708M216 584 212 600 204 702Q212 716 222 708M240 586 236 602 228 702Q236 716 246 708" fill="none" stroke="#e0e0dd" stroke-width="1"/>
+    <path d="M190 580 186 592 180 600 178 620 176 640 174 662 172 684 170 704 176 716 192 720 210 720 230 720 250 720 264 712" fill="none" stroke="#777775" stroke-width="1"/>
+    <path d="M190 580 188 592M184 600 182 612M180 620 178 632M178 640 176 652M176 662 174 674M174 684 172 696M176 716 186 718M198 720 210 720M222 720 234 720M246 720 256 716" fill="none" stroke="#d0d0cd" stroke-width="2"/>
+    <use href="#bedSpiral" transform="translate(202 463)"/>
+    <use href="#bedSpiral" transform="translate(224 465)"/>
+    <use href="#bedSpiral" transform="translate(246 467)"/>
+    <use href="#bedSpiral" transform="rotate(90 -155 443)"/>
+    <use href="#bedSpiral" transform="rotate(90 -166 454)"/>
+    <use href="#bedSpiral" transform="rotate(90 -177 464)"/>
+    <use href="#bedSpiral" transform="translate(260 590) rotate(90) scale(.8)"/>
+    <use href="#bedSpiral" transform="translate(258 610) rotate(90) scale(.8)"/>
+    <use href="#bedSpiral" transform="translate(256 630) rotate(90) scale(.8)"/>
+    <use href="#bedSpiral" transform="translate(254 650) rotate(90) scale(.8)"/>
+    <path d="M192 580 200 578 210 580M216 582 224 580 234 582M240 584 248 582 258 584" fill="none" stroke="#8b8b88" stroke-width="1"/>
+  </g>
+
+  <g id="living-room-wall">
+    <path d="M121 349H361L435 310 420 302 460 228 425 228 420 302 361 349H130L78 722 310 724 333 781H110L57 740Z" fill="url(#wallShade)"/>
+    <path d="M58 740 310 740 333 781H110Z" fill="#b5b5b3"/>
+    <path d="M58 740 310 740 333 781H110Z" fill="url(#diagonalBoards)"/>
+    <path d="M310 740 310 724 333 724 333 781Z" fill="#a9a9a7"/>
+    <path d="M121 349H130L78 722 310 724 310 740H58L121 349Z" fill="#c1c1bf"/>
+    <path d="M130 360H260L250 456H122Z" fill="#b8b8b6"/>
+    <path d="M130 360H260L250 456H122Z" fill="url(#smallFloor)"/>
+    <path d="M130 360H260L250 456H122Z" fill="url(#lightPool)"/>
+    <path d="M130 360 150 360 138 390 130 390 122 456Z" fill="#c7c7c5"/>
+    <path d="M150 360H260L250 390H138Z" fill="url(#roomShade)"/>
+    <path d="M150 360H260L250 390H138Z" fill="url(#smallFloor)"/>
+    <path d="M250 390 260 360 250 456 242 456Z" fill="#a4a4a2"/>
+    <path d="M138 390H250L242 456H130Z" fill="#c4c4c2"/>
+    <path d="M138 390H250L242 456H130Z" fill="url(#smallFloor)"/>
+    <path d="M138 390H250L250 400H136Z" fill="#d0d0ce"/>
+    <path d="M138 390 150 410 150 456H130Z" fill="#d8d8d6"/>
+    <path d="M150 410 170 410 180 456H150Z" fill="#b7b7b5"/>
+    <path d="M150 410 170 410 180 456H150Z" fill="url(#smallFloor)"/>
+    <path d="M170 410 180 420 190 456H180Z" fill="#a4a4a2"/>
+    <path d="M120 456H220V462H119Z" fill="#a0a09e"/>
+    <path d="M120 456H220V458H120Z" fill="#d0d0ce"/>
+    <path d="M120 462H220V466H119Z" fill="#b5b5b3"/>
+    <path d="M122 470H312L310 478H120Z" fill="#c9c9c7"/>
+    <path d="M310 478 313 470 302 722 295 722Z" fill="#c9c9c7"/>
+    <path d="M122 470 78 722 295 722" fill="none" stroke="#d0d0ce" stroke-width="1"/>
+    <path d="M110 740 310 740" fill="none" stroke="#a0a09e" stroke-width="1"/>
+  </g>
+
+  <g id="living-room-furniture-shadows">
+    <path d="M170 420C190 420 210 430 210 444 210 456 194 460 180 454L160 440Z" fill="#777775" opacity=".3" filter="url(#smallShadow)"/>
+    <path d="M188 592 270 592 264 720 180 720Z" fill="#5b5b59" opacity=".35" filter="url(#smallShadow)"/>
+    <path d="M150 592 180 592 170 686 140 680Z" fill="#6b6b69" opacity=".3" filter="url(#smallShadow)"/>
+  </g>
+
+  <g id="sofa">
+    <path d="M188 584 200 580 198 592 192 598 190 640 184 640Z" fill="#6f6f6d"/>
+    <path d="M184 640 190 640 186 680 180 680Z" fill="#777775"/>
+    <path d="M260 584 270 582 274 588 270 598 266 598 264 640 258 640Z" fill="#777775"/>
+    <path d="M258 640 264 640 260 680 254 680Z" fill="#777775"/>
+    <path d="M196 580C200 576 206 576 212 580L210 592 198 594Z" fill="#d0d0cd"/>
+    <path d="M210 580C216 576 222 578 228 580L226 592 210 592Z" fill="#d8d8d5"/>
+    <path d="M228 580C234 576 240 578 246 580L244 592 226 592Z" fill="#d5d5d2"/>
+    <path d="M246 580C252 576 260 578 266 582L262 594 244 592Z" fill="#c9c9c6"/>
+    <path d="M196 580C200 578 206 578 210 580L206 616 202 654 198 690C196 698 190 702 184 698L180 692 186 650 190 612Z" fill="url(#sofaLight)"/>
+    <path d="M210 582C216 580 222 580 228 582L224 620 220 658 216 696C212 704 204 704 198 698L202 656 206 616Z" fill="url(#sofaLight)"/>
+    <path d="M228 582C234 580 240 580 246 582L242 620 238 660 234 700C230 706 222 706 216 700L220 658 224 620Z" fill="url(#sofaLight)"/>
+    <path d="M246 582C252 580 260 580 266 584L262 622 258 664 254 702C250 708 242 708 234 702L238 660 242 620Z" fill="url(#sofaLight)"/>
+    <path d="M198 590 192 640 188 682M214 590 210 640 206 690M232 590 228 640 224 692M250 590 246 640 242 694" fill="none" stroke="#f0f0ed" stroke-width="1" opacity=".65"/>
+    <path d="M188 698C192 702 196 702 200 698L204 704 200 710 192 710 186 704Z" fill="#b9b9b6"/>
+    <path d="M204 702C210 706 214 704 218 700L222 706 218 714 210 714 204 708Z" fill="#c7c7c4"/>
+    <path d="M222 704C228 708 232 706 236 702L240 708 236 716 228 716 222 710Z" fill="#b7b7b4"/>
+    <path d="M240 706C246 710 250 708 254 704L258 710 254 718 246 718 240 712Z" fill="#c7c7c4"/>
+    <path d="M188 698C192 702 196 702 200 698M204 702C210 706 214 704 218 700M222 704C228 708 232 706 236 702M240 706C246 710 250 708 254 704" fill="none" stroke="#8e8e8b" stroke-width="1"/>
+    <path d="M190 584 198 580M210 582 216 580M228 582 234 580M246 582 252 580M264 584 268 586" fill="none" stroke="#a0a09d" stroke-width="1"/>
+  </g>
+
+  <g id="living-room-rug">
+    <path d="M150 580 190 580 180 700 170 720 138 680Z" fill="#b1b1ae"/>
+    <path d="M154 584 186 584 176 696 170 712 142 678Z" fill="#c5c5c2"/>
+    <path d="M150 580 190 580 180 700" fill="none" stroke="#777774" stroke-width="1"/>
+    <path d="M150 580 138 680 170 720" fill="none" stroke="#8e8e8b" stroke-width="1"/>
+  </g>
+
+  <g id="wall-art">
+    <path d="M150 590 180 590 174 636 144 634Z" fill="#4e4e4b"/>
+    <path d="M152 592 178 592 172 634 146 632Z" fill="#bdbdb9"/>
+    <path d="M152 592 160 592 156 602 160 608 154 616 150 628 146 632Z" fill="#6a6a66"/>
+    <path d="M160 592 166 592 164 600 170 604 166 612 170 620 164 630 156 632 160 620 156 612 162 604Z" fill="#8b8b86"/>
+    <path d="M170 592 178 592 176 602 172 608 174 616 170 626 166 632 164 624 168 614 166 606Z" fill="#d0d0cb"/>
+    <path d="M154 598 158 602 152 610M164 596 160 608 164 616 160 624M172 598 170 608 172 614M150 620 154 624" fill="none" stroke="#d0d0cb" stroke-width="1"/>
+    <path d="M144 638 170 640 164 684 138 680Z" fill="#4b4b48"/>
+    <path d="M146 640 168 642 162 682 140 678Z" fill="#b8b8b4"/>
+    <path d="M146 640 152 642 150 652 154 658 148 666 146 678 140 678 144 664 142 656Z" fill="#6c6c68"/>
+    <path d="M156 642 162 642 158 652 162 660 156 668 158 680 150 680 152 668 150 660 154 652Z" fill="#8b8b86"/>
+    <path d="M164 644 168 642 164 660 160 666 162 678 158 680 156 670 160 660Z" fill="#d0d0cb"/>
+    <path d="M148 644 146 656 150 662M156 646 154 656 156 664 152 674M164 650 162 656" fill="none" stroke="#d4d4cf" stroke-width="1"/>
+  </g>
+
+  <g id="indoor-table-and-chairs">
+    <path d="M680 540 730 534 722 556 672 562Z" fill="#777775" opacity=".2" filter="url(#smallShadow)"/>
+    <path d="M684 536C684 530 704 530 708 536L706 544C700 550 686 548 684 542Z" fill="#4b4b49"/>
+    <path d="M684 536C686 530 704 530 708 536 708 542 700 544 694 544 688 544 684 541 684 536Z" fill="#c3c3c0"/>
+    <path d="M688 544 680 564M704 544 702 564M680 564 702 564M688 544 680 550 678 560M704 544 708 550 706 560" fill="none" stroke="#6b6b68" stroke-width="1"/>
+    <path d="M680 564 680 566M702 564 702 566" fill="none" stroke="#a1a19e" stroke-width="1"/>
+    <path d="M666 456 680 456 682 496 666 496Z" fill="#c9c9c6"/>
+    <path d="M666 456 680 456 680 460 666 460Z" fill="#d5d5d2"/>
+    <path d="M666 496 682 496 680 500 666 500Z" fill="#b1b1ae"/>
+    <path d="M666 500 666 512 670 512 670 500Z" fill="#a4a4a1"/>
+    <path d="M666 512 680 512 680 514 666 514Z" fill="#b8b8b5"/>
+    <path d="M742 400 754 400 752 402 742 402Z" fill="#777774"/>
+    <path d="M742 400 740 420 742 420 744 402Z" fill="#b0b0ad"/>
+    <path d="M742 400 754 400 752 402 742 402Z" fill="#c6c6c3"/>
+    <path d="M600 350 610 350 610 340 600 340Z" fill="#b1b1ae"/>
+    <path d="M600 340 610 340 610 350 600 350Z" fill="#c7c7c4"/>
+    <path d="M600 350 600 360M610 350 610 360" fill="none" stroke="#8b8b88" stroke-width="1"/>
+  </g>
+
+  <g id="upper-living-person">
+    <path d="M700 480C700 476 704 472 708 474L712 480 708 490 702 496 696 494 696 488Z" fill="#777774" opacity=".35" filter="url(#smallShadow)"/>
+    <path d="M710 460 714 456 720 458 722 464 718 470 712 468Z" fill="#b4a69b"/>
+    <path d="M712 456C712 452 716 450 720 452L722 456 718 460 714 460Z" fill="#4b4039"/>
+    <path d="M716 452 720 452 720 456 716 458 714 456Z" fill="#c6b3a3"/>
+    <path d="M710 462 716 464 720 462 722 468 720 476 714 480 704 476 704 470Z" fill="#171717"/>
+    <path d="M708 464 704 470 700 476 702 478 707 474 712 468Z" fill="#222221"/>
+    <path d="M720 464 722 470 720 476 716 478 714 476 718 472 718 468Z" fill="#0e0e0e"/>
+    <path d="M704 476 712 478 710 486 704 490 700 488 702 482Z" fill="#0c0c0c"/>
+    <path d="M712 478 718 476 716 486 710 494 706 492 710 484Z" fill="#171717"/>
+    <path d="M700 488 704 490 700 496 696 500 692 500 692 497 696 494Z" fill="#3b3b39"/>
+    <path d="M706 492 710 494 706 500 702 504 698 504 698 501 702 498Z" fill="#4b4b48"/>
+    <path d="M692 498 696 498 696 502 690 504 686 502 688 500Z" fill="#4b4b48"/>
+    <path d="M704 470 708 468M710 480 714 480M700 490 704 490" fill="none" stroke="#4b4b48" stroke-width="1"/>
+  </g>
+
+  <g id="lower-living-room">
+    <path d="M666 456H792C784 496 778 530 820 550L800 580 800 640 820 650C820 680 800 700 770 700L760 740C700 740 650 700 640 650L640 500H666Z" fill="#d0d0cd"/>
+    <path d="M666 456H792C784 496 778 530 820 550L800 580 800 640 820 650C820 680 800 700 770 700L760 740C700 740 650 700 640 650L640 500H666Z" fill="url(#woodBoards)"/>
+    <path d="M666 456H792C784 496 778 530 820 550L800 580 800 640 820 650C820 680 800 700 770 700L760 740C700 740 650 700 640 650L640 500H666Z" fill="url(#floorShade)" opacity=".4"/>
+    <path d="M666 456H680L676 496 666 496Z" fill="#d8d8d5"/>
+    <path d="M666 496H676L666 538 656 538Z" fill="#b7b7b4"/>
+    <path d="M640 500H666L656 538 640 538Z" fill="#c7c7c4"/>
+    <path d="M640 538H656L650 564H640Z" fill="#d4d4d1"/>
+    <path d="M640 650H650L648 674H640L630 666Z" fill="#b0b0ad"/>
+    <path d="M650 564 656 538 666 538 660 564Z" fill="#d0d0cd"/>
+    <path d="M800 640 820 650C820 680 800 700 770 700L760 740C700 740 650 700 640 650L650 650C660 690 700 730 760 730L770 690C796 690 810 672 810 650Z" fill="#c8c8c5"/>
+    <path d="M650 650C660 690 700 730 760 730" fill="none" stroke="#dededb" stroke-width="1"/>
+    <path d="M770 700 760 740M760 740C700 740 650 700 640 650" fill="none" stroke="#8e8e8b" stroke-width="1"/>
+    <path d="M800 640 820 650 810 650Z" fill="#b4b4b1"/>
+    <path d="M660 564 800 564M652 580 800 580M650 596 800 596M650 612 800 612M650 628 800 628M650 644 810 644M660 660 810 660M670 676 800 676M690 692 790 692M710 708 776 708M740 724 766 724M680 540 800 540M672 554 800 554" fill="none" stroke="#a0a09d" stroke-width="1" opacity=".45"/>
+    <path d="M676 456 666 538M692 456 680 538M708 456 696 538M724 456 712 538M740 456 728 538M756 456 744 538M772 456 760 538M788 456 776 538M666 564 660 644M682 564 676 660M698 564 692 692M714 564 708 708M730 564 724 724M746 564 740 730M762 564 756 740M778 564 772 700M794 564 790 680" fill="none" stroke="#999996" stroke-width="1" opacity=".35"/>
+  </g>
+
+  <g id="curved-mezzanine">
+    <path d="M810 350 835 434 816 450 800 496 790 540 780 540 792 480Z" fill="#b1b1ae"/>
+    <path d="M810 350 835 434 816 450 800 496 790 540 780 540 792 480Z" fill="url(#diagonalBoards)"/>
+    <path d="M810 350 816 362 800 480 790 540 780 540 792 480Z" fill="#c8c8c5"/>
+    <path d="M800 480 816 450 816 462 794 500 790 540 780 540 786 500Z" fill="#c9c9c6"/>
+    <path d="M800 480 816 450 816 462 794 500 790 540 780 540 786 500Z" fill="url(#smallFloor)"/>
+    <path d="M800 380 808 400 794 440 788 456 790 430Z" fill="#41413f"/>
+    <path d="M800 380 804 390 792 430 788 440 790 420Z" fill="#d0d0cd"/>
+    <path d="M790 440 794 440 790 456 788 456Z" fill="#8c8c89"/>
+    <path d="M820 450 835 434 830 450 816 462Z" fill="#b0b0ad"/>
+  </g>
+
+  <g id="dining-chairs">
+    <path d="M764 580 780 576 792 592 786 608 770 604Z" fill="#6b6b67" opacity=".3" filter="url(#smallShadow)"/>
+    <path d="M766 580 780 578 788 592 772 596Z" fill="#bdbdba" stroke="#51514e" stroke-width="1"/>
+    <path d="M772 596 788 592 790 600 776 604 768 600Z" fill="#c7c7c4" stroke="#62625f" stroke-width="1"/>
+    <path d="M768 580 764 578 762 584 766 592M770 596 762 610 764 614M788 592 794 608 790 612M776 604 772 616" fill="none" stroke="#41413e" stroke-width="1"/>
+    <path d="M794 604 812 602 824 616 816 632 798 628Z" fill="#6b6b68" opacity=".3" filter="url(#smallShadow)"/>
+    <path d="M796 604 812 604 820 616 814 626 798 622 792 614Z" fill="#c4c4c1" stroke="#4b4b48" stroke-width="1"/>
+    <path d="M798 622 814 626 812 632 796 628 790 620Z" fill="#b9b9b6" stroke="#5b5b57" stroke-width="1"/>
+    <path d="M796 604 792 600 788 608 792 616M798 622 786 634 788 638M814 626 810 642 806 644M820 616 824 612 826 620 820 630" fill="none" stroke="#41413e" stroke-width="1"/>
+  </g>
+
+  <g id="dining-table">
+    <path d="M800 560C808 548 830 544 844 554 858 564 860 584 850 600 840 616 816 616 800 602 788 590 790 572 800 560Z" fill="#8b8b87" opacity=".25" filter="url(#smallShadow)"/>
+    <path d="M800 558C810 546 830 544 844 554 856 564 856 582 848 596 838 612 816 612 800 600 788 590 790 570 800 558Z" fill="url(#bedLight)"/>
+    <path d="M800 558C810 548 828 546 840 552 850 558 852 570 846 580 838 592 816 592 802 582 794 576 794 566 800 558Z" fill="#dededb"/>
+    <path d="M800 582C814 592 836 594 848 580" fill="none" stroke="#b7b7b3" stroke-width="1"/>
+    <path d="M820 550C820 540 830 532 842 534 854 536 862 546 860 556 858 568 848 576 836 574 824 572 818 562 820 550Z" fill="#b0b0ad" stroke="#cacac6" stroke-width="1"/>
+    <path d="M822 548C824 538 834 534 844 536 854 538 860 546 858 556 856 566 848 572 838 570 828 568 820 560 822 548Z" fill="#c9c9c6"/>
+    <path d="M830 540C830 536 836 534 840 536 844 538 844 542 840 544 836 546 830 544 830 540Z" fill="#d9d9d5" stroke="#a1a19d" stroke-width="1"/>
+    <path d="M828 550C828 544 836 542 842 545 848 548 850 554 846 558 842 562 834 560 830 556Z" fill="#d9d9d5" stroke="#a1a19d" stroke-width="1"/>
+    <path d="M832 550C832 547 836 546 840 548 844 550 844 554 840 556 836 558 832 554 832 550Z" fill="#c5c5c1"/>
+    <path d="M836 540 838 544M834 550 838 552M838 548 840 552" fill="none" stroke="#e8e8e3" stroke-width="1"/>
+  </g>
+
+  <g id="sitting-area-chair">
+    <path d="M782 660C796 652 816 660 822 676 828 692 816 710 798 712 780 712 764 700 764 684 764 674 772 664 782 660Z" fill="#777774" opacity=".35" filter="url(#smallShadow)"/>
+    <path d="M782 658C796 652 814 660 820 674 826 690 816 704 800 706 784 708 770 698 768 684 766 672 772 664 782 658Z" fill="#a7a7a4" stroke="#8c8c88" stroke-width="1"/>
+    <path d="M782 660C794 654 810 660 816 672 822 686 814 700 800 702 786 704 772 696 770 684 768 674 774 664 782 660Z" fill="#c0c0bd"/>
+    <path d="M780 702 778 710M808 704 812 710" fill="none" stroke="#8e8e89" stroke-width="1"/>
+    <path d="M772 700C780 708 794 712 804 708" fill="none" stroke="#d0d0cc" stroke-width="1"/>
+  </g>
+
+  <g id="staircase-opening">
+    <path d="M720 740C740 760 760 770 780 770 820 770 860 750 880 720 900 690 902 652 890 620L900 616C916 656 910 700 888 732 864 768 820 790 780 790 752 790 728 778 708 760Z" fill="#777774"/>
+    <path d="M720 740C740 760 760 770 780 770 820 770 860 750 880 720 900 690 902 652 890 620L900 616C916 656 910 700 888 732 864 768 820 790 780 790 752 790 728 778 708 760Z" fill="url(#diagonalBoards)"/>
+    <path d="M720 740C740 760 760 770 780 770L780 790C752 790 728 778 708 760Z" fill="#b2b2af"/>
+    <path d="M720 740 730 750 720 770 708 760Z" fill="#c9c9c5"/>
+    <path d="M730 750 740 758 730 778 720 770Z" fill="#bdbdb9"/>
+    <path d="M740 758 750 764 742 784 730 778Z" fill="#c9c9c5"/>
+    <path d="M750 764 760 768 754 788 742 784Z" fill="#b6b6b2"/>
+    <path d="M760 768 770 770 766 790 754 788Z" fill="#c6c6c2"/>
+    <path d="M770 770 780 770V790H766Z" fill="#b7b7b3"/>
+    <path d="M720 740 730 750 740 758 750 764 760 768 770 770 780 770" fill="none" stroke="#8e8e89" stroke-width="1"/>
+    <path d="M780 790C820 790 864 768 888 732 910 700 916 656 900 616" fill="none" stroke="#41413e" stroke-width="2"/>
+  </g>
+
+  <g id="stairwell-sofa">
+    <path d="M860 624 920 610C936 640 944 676 936 710 928 750 900 780 864 794 820 812 770 808 730 790L736 778C778 792 820 788 850 770 880 752 896 728 900 700 904 674 896 648 890 624L864 630Z" fill="#c9c9c6"/>
+    <path d="M860 624 910 616 920 688 900 700 890 624Z" fill="url(#sofaShade)" stroke="#8e8e8a" stroke-width="1"/>
+    <path d="M910 616 928 610C940 640 946 672 940 700L920 688Z" fill="#b4b4b0" stroke="#8e8e89" stroke-width="1"/>
+    <path d="M900 700 920 688 940 700C936 730 920 756 900 772L880 752C892 736 898 720 900 700Z" fill="url(#sofaShade)" stroke="#8e8e89" stroke-width="1"/>
+    <path d="M880 752 900 772C880 788 856 798 832 802L820 780C842 774 864 764 880 752Z" fill="#bdbdb9" stroke="#8e8e89" stroke-width="1"/>
+    <path d="M820 780 832 802C800 808 764 802 736 790L740 772C768 784 794 786 820 780Z" fill="#c9c9c5" stroke="#8e8e89" stroke-width="1"/>
+    <path d="M860 624 890 620 900 700 880 752 832 802M910 616 920 688 900 700M920 688 940 700" fill="none" stroke="#d7d7d2" stroke-width="1"/>
+    <path d="M860 624 864 630 890 624 890 620Z" fill="#9b9b96"/>
+    <path d="M910 616 914 614 924 686 920 688Z" fill="#d6d6d1"/>
+    <path d="M880 752 884 754 836 802 832 802Z" fill="#92928e" opacity=".6"/>
+    <path d="M740 772 746 774 742 792 736 790Z" fill="#a2a29e"/>
+    <path d="M920 688 940 700 936 710 916 698Z" fill="#c1c1bd"/>
+    <path d="M920 688 940 700" fill="none" stroke="#e0e0da" stroke-width="1"/>
+  </g>
+
+  <g id="architectural-ambient-shadows">
+    <path d="M425 218H806L810 250C740 240 666 250 600 250H440L438 310 420 302Z" fill="#c3c3c1" opacity=".35"/>
+    <path d="M120 350H362L358 360H130L110 512H102Z" fill="#d0d0cd" opacity=".35"/>
+    <path d="M0 728 58 740 110 784H0Z" fill="#171717" opacity=".25"/>
+    <path d="M330 712H618L620 720H330Z" fill="#41413f" opacity=".2"/>
+    <path d="M790 444C840 456 890 484 920 520 888 490 844 470 792 456Z" fill="#d0d0cd" opacity=".35"/>
+    <path d="M0 128H1024V896H0Z" fill="#777" opacity=".035"/>
+  </g>
+</svg>

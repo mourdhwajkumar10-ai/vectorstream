@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vectorstream"
+version = "0.1.0"
+description = "High-throughput real-time Image-to-SVG serving engine and live parallel studio built on vLLM V1."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Mourdhwaj Kumar" }
+]
+keywords = ["vllm", "svg", "multimodal", "streaming", "paged-attention", "gradio"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "gradio>=5.0",
+  "httpx>=0.27",
+  "openai>=1.50",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+vectorstream-studio = "vectorstream.ui.app:main"
+vectorstream-bench = "vectorstream.benchmark:main"
+
+[project.urls]
+Homepage = "https://github.com/mourdhwajkumar10-ai/vectorstream"
+Repository = "https://github.com/mourdhwajkumar10-ai/vectorstream"
+Issues = "https://github.com/mourdhwajkumar10-ai/vectorstream/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"vectorstream.ui" = ["styles.css"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

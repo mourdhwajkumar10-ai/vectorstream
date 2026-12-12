@@ -1,0 +1,552 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>住宅平面布置图，包含房间、家具、卫生设施、楼梯、轴线尺寸和引出线。</title>
+  <defs>
+    <pattern id="wall-hatching" width="6" height="6" patternUnits="userSpaceOnUse" x="0" y="172">
+      <path d="M0 6 6 0" fill="none" stroke="#555" stroke-width="1"/>
+    </pattern>
+    <marker id="dimension-tick" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M1 1 7 7" fill="none" stroke="#222" stroke-width="0.8" font-size="68.75%"/>
+    </marker>
+  </defs>
+
+  <g id="building-outline" fill="none" stroke="#222" stroke-width="1">
+    <polyline points="19 818 19 219 896 219 896 537 998 537 998 818"/>
+    <polyline points="23 818 23 223 893 223"/>
+    <line x1="791" y1="223" x2="791" y2="537"/>
+    <line x1="896" y1="223" x2="896" y2="537"/>
+    <line x1="791" y1="537" x2="998" y2="537"/>
+    <line x1="791" y1="545" x2="998" y2="545"/>
+    <line x1="991" y1="545" x2="991" y2="775"/>
+    <line x1="998" y1="545" x2="998" y2="775"/>
+    <line x1="791" y1="775" x2="998" y2="775"/>
+    <line x1="791" y1="791" x2="998" y2="791"/>
+    <line x1="791" y1="545" x2="791" y2="818"/>
+    <line x1="799" y1="545" x2="799" y2="818"/>
+  </g>
+
+  <g id="structural-grid" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="15 4 3 4">
+    <line x1="252" y1="223" x2="252" y2="818"/>
+    <line x1="516" y1="252" x2="516" y2="818"/>
+    <line x1="791" y1="223" x2="791" y2="818"/>
+    <line x1="896" y1="223" x2="896" y2="818"/>
+    <line x1="102" y1="300" x2="896" y2="300"/>
+    <line x1="102" y1="548" x2="998" y2="548"/>
+    <line x1="102" y1="596" x2="998" y2="596"/>
+    <line x1="102" y1="685" x2="998" y2="685"/>
+    <line x1="102" y1="791" x2="998" y2="791"/>
+  </g>
+
+  <g id="walls" fill="url(#wall-hatching)" stroke="#222" stroke-width="1">
+    <rect x="243" y="285" width="269" height="19"/>
+    <rect x="243" y="304" width="15" height="55"/>
+    <rect x="243" y="404" width="15" height="55"/>
+    <rect x="243" y="480" width="15" height="65"/>
+    <rect x="243" y="596" width="15" height="55"/>
+    <rect x="243" y="685" width="15" height="105"/>
+    <rect x="512" y="304" width="10" height="135"/>
+    <rect x="512" y="480" width="10" height="55"/>
+    <rect x="256" y="460" width="256" height="12"/>
+    <rect x="256" y="545" width="166" height="12"/>
+    <rect x="422" y="545" width="10" height="38"/>
+    <rect x="422" y="625" width="10" height="60"/>
+    <rect x="256" y="685" width="256" height="12"/>
+    <rect x="256" y="697" width="10" height="93"/>
+    <rect x="266" y="780" width="525" height="10"/>
+    <rect x="422" y="697" width="10" height="83"/>
+    <rect x="512" y="697" width="10" height="83"/>
+    <rect x="522" y="545" width="79" height="10"/>
+    <rect x="596" y="554" width="10" height="131"/>
+    <rect x="522" y="685" width="74" height="12"/>
+    <rect x="602" y="685" width="189" height="12"/>
+    <rect x="602" y="697" width="10" height="23"/>
+    <rect x="678" y="697" width="10" height="83"/>
+    <rect x="512" y="252" width="268" height="6"/>
+    <rect x="512" y="258" width="6" height="45"/>
+    <rect x="775" y="258" width="6" height="45"/>
+    <rect x="519" y="292" width="256" height="10"/>
+    <rect x="775" y="304" width="15" height="135"/>
+    <rect x="775" y="505" width="15" height="32"/>
+    <rect x="790" y="535" width="106" height="10"/>
+    <rect x="890" y="304" width="6" height="231"/>
+    <rect x="890" y="545" width="6" height="41"/>
+    <rect x="890" y="593" width="6" height="92"/>
+    <rect x="890" y="685" width="6" height="95"/>
+    <rect x="896" y="591" width="95" height="9"/>
+    <rect x="896" y="681" width="95" height="9"/>
+    <rect x="979" y="550" width="9" height="31"/>
+    <rect x="979" y="691" width="9" height="60"/>
+    <rect x="979" y="775" width="9" height="33"/>
+  </g>
+
+  <g id="wall-details" fill="none" stroke="#333" stroke-width="1">
+    <polyline points="256 304 256 460 295 460"/>
+    <polyline points="256 480 256 545 295 545"/>
+    <polyline points="256 596 256 685 422 685"/>
+    <line x1="266" y1="596" x2="266" y2="685"/>
+    <line x1="256" y1="697" x2="256" y2="791"/>
+    <line x1="266" y1="697" x2="266" y2="780"/>
+    <line x1="522" y1="304" x2="522" y2="439"/>
+    <line x1="522" y1="480" x2="522" y2="545"/>
+    <line x1="602" y1="554" x2="602" y2="685"/>
+    <line x1="611" y1="554" x2="611" y2="685"/>
+    <line x1="611" y1="697" x2="611" y2="720"/>
+    <line x1="611" y1="780" x2="678" y2="780"/>
+    <line x1="687" y1="780" x2="777" y2="780"/>
+    <line x1="777" y1="697" x2="777" y2="780"/>
+    <line x1="787" y1="545" x2="787" y2="791"/>
+    <line x1="796" y1="545" x2="796" y2="791"/>
+    <line x1="896" y1="601" x2="896" y2="681"/>
+    <line x1="979" y1="601" x2="979" y2="681"/>
+    <rect x="243" y="259" width="15" height="25"/>
+    <rect x="512" y="252" width="6" height="45"/>
+    <rect x="775" y="258" width="15" height="25"/>
+    <rect x="243" y="300" width="15" height="55"/>
+    <rect x="243" y="404" width="15" height="55"/>
+    <rect x="243" y="480" width="15" height="65"/>
+    <rect x="243" y="596" width="15" height="55"/>
+    <rect x="243" y="685" width="15" height="105"/>
+    <rect x="243" y="300" width="15" height="55"/>
+    <rect x="243" y="404" width="15" height="55"/>
+    <rect x="243" y="480" width="15" height="65"/>
+    <rect x="243" y="596" width="15" height="55"/>
+    <rect x="243" y="685" width="15" height="105"/>
+    <rect x="512" y="367" width="10" height="57"/>
+    <rect x="512" y="439" width="10" height="41"/>
+    <rect x="422" y="545" width="10" height="38"/>
+    <rect x="422" y="625" width="10" height="60"/>
+    <rect x="512" y="697" width="10" height="83"/>
+    <rect x="602" y="697" width="10" height="23"/>
+    <rect x="678" y="697" width="10" height="23"/>
+    <rect x="777" y="697" width="19" height="23"/>
+    <rect x="777" y="780" width="19" height="12"/>
+    <rect x="979" y="775" width="19" height="33"/>
+    <rect x="979" y="537" width="19" height="23"/>
+    <rect x="775" y="535" width="15" height="25"/>
+    <rect x="775" y="257" width="15" height="25"/>
+    <rect x="243" y="285" width="15" height="19"/>
+    <rect x="243" y="780" width="15" height="12"/>
+  </g>
+
+  <g id="windows" fill="none" stroke="#222" stroke-width="1">
+    <rect x="259" y="285" width="70" height="19"/>
+    <line x1="259" y1="291" x2="329" y2="291"/>
+    <line x1="259" y1="297" x2="329" y2="297"/>
+    <rect x="425" y="285" width="55" height="19"/>
+    <line x1="425" y1="291" x2="480" y2="291"/>
+    <line x1="425" y1="297" x2="480" y2="297"/>
+    <rect x="243" y="355" width="15" height="49"/>
+    <line x1="249" y1="355" x2="249" y2="404"/>
+    <rect x="243" y="559" width="15" height="36"/>
+    <line x1="249" y1="559" x2="249" y2="595"/>
+    <rect x="243" y="652" width="15" height="33"/>
+    <line x1="249" y1="652" x2="249" y2="685"/>
+    <rect x="301" y="685" width="57" height="19"/>
+    <line x1="301" y1="691" x2="358" y2="691"/>
+    <line x1="301" y1="697" x2="358" y2="697"/>
+    <rect x="781" y="305" width="12" height="15"/>
+    <rect x="781" y="748" width="12" height="15"/>
+    <rect x="979" y="548" width="9" height="33"/>
+    <rect x="979" y="691" width="9" height="60"/>
+    <line x1="983" y1="548" x2="983" y2="580"/>
+    <line x1="983" y1="691" x2="983" y2="751"/>
+    <line x1="979" y1="720" x2="988" y2="720"/>
+    <line x1="979" y1="735" x2="988" y2="735"/>
+  </g>
+
+  <g id="doors" fill="none" stroke="#333" stroke-width="1">
+    <path d="M256 460H292M292 460A36 36 0 0 0 256 424"/>
+    <path d="M422 460V425M422 425A35 35 0 0 1 457 460"/>
+    <path d="M422 548V580M422 580A32 32 0 0 0 390 548"/>
+    <path d="M433 548V580M433 580A32 32 0 0 0 465 548"/>
+    <path d="M256 548H292M292 548A36 36 0 0 0 256 512"/>
+    <path d="M256 596H292M292 596A36 36 0 0 1 256 631"/>
+    <path d="M256 685H292M292 685A36 36 0 0 0 256 649"/>
+    <path d="M422 697V740M422 740A42 42 0 0 1 380 697"/>
+    <path d="M522 697H564M564 697A42 42 0 0 1 522 740"/>
+    <path d="M611 720H644M644 720A33 33 0 0 0 611 687"/>
+    <path d="M777 535V487M777 487A23 23 0 0 1 800 511M817 535V487M817 487A23 23 0 0 0 794 511"/>
+    <path d="M777 780V737M777 737A42 42 0 0 0 735 780"/>
+    <path d="M998 775H966M966 775A32 32 0 0 1 998 743"/>
+    <path d="M896 591H929M929 591A33 33 0 0 0 896 558"/>
+  </g>
+
+  <g id="bedroom-furniture" fill="none" stroke="#222" stroke-width="1">
+    <rect x="317" y="374" width="92" height="86"/>
+    <rect x="329" y="441" width="25" height="12"/>
+    <rect x="380" y="441" width="25" height="12"/>
+    <rect x="295" y="448" width="19" height="19"/>
+    <rect x="410" y="448" width="22" height="19"/>
+    <rect x="349" y="307" width="57" height="16"/>
+    <line x1="349" y1="313" x2="406" y2="313"/>
+    <line x1="349" y1="317" x2="406" y2="317"/>
+    <rect x="282" y="310" width="35" height="32"/>
+    <rect x="288" y="314" width="23" height="25"/>
+    <rect x="273" y="349" width="28" height="20"/>
+    <rect x="269" y="580" width="95" height="49"/>
+    <rect x="292" y="564" width="20" height="10"/>
+    <rect x="332" y="564" width="20" height="10"/>
+    <rect x="269" y="548" width="15" height="19"/>
+    <rect x="364" y="548" width="16" height="19"/>
+    <rect x="436" y="599" width="19" height="57"/>
+    <line x1="442" y1="599" x2="442" y2="656"/>
+    <rect x="522" y="585" width="70" height="76"/>
+    <rect x="576" y="595" width="10" height="19"/>
+    <rect x="576" y="633" width="10" height="19"/>
+    <rect x="582" y="567" width="15" height="16"/>
+    <rect x="582" y="660" width="15" height="15"/>
+    <rect x="275" y="710" width="119" height="70"/>
+    <rect x="348" y="714" width="45" height="25"/>
+    <ellipse cx="327" cy="737" rx="10" ry="15"/>
+    <rect x="288" y="710" width="19" height="10"/>
+    <rect x="288" y="771" width="19" height="9"/>
+    <rect x="465" y="710" width="23" height="70"/>
+    <line x1="471" y1="710" x2="471" y2="780"/>
+    <rect x="554" y="710" width="47" height="70"/>
+    <rect x="557" y="714" width="19" height="10"/>
+    <rect x="557" y="771" width="19" height="9"/>
+    <rect x="602" y="720" width="76" height="60"/>
+    <ellipse cx="620" cy="761" rx="10" ry="15"/>
+    <rect x="602" y="710" width="19" height="10"/>
+    <rect x="602" y="780" width="19" height="9"/>
+    <rect x="691" y="720" width="19" height="60"/>
+    <line x1="697" y1="720" x2="697" y2="780"/>
+  </g>
+
+  <g id="living-room-furniture" fill="none" stroke="#222" stroke-width="1">
+    <rect x="532" y="314" width="95" height="33"/>
+    <rect x="537" y="319" width="17" height="25"/>
+    <rect x="554" y="319" width="33" height="25"/>
+    <rect x="588" y="319" width="33" height="25"/>
+    <rect x="596" y="352" width="28" height="33"/>
+    <line x1="596" y1="377" x2="624" y2="377"/>
+    <rect x="543" y="358" width="36" height="70"/>
+    <rect x="480" y="439" width="33" height="38"/>
+    <rect x="486" y="444" width="22" height="29"/>
+    <rect x="512" y="367" width="10" height="57"/>
+    <rect x="525" y="304" width="89" height="6"/>
+    <rect x="660" y="304" width="52" height="6"/>
+    <rect x="564" y="307" width="49" height="4"/>
+    <rect x="620" y="307" width="49" height="4"/>
+    <rect x="525" y="300" width="6" height="15"/>
+    <rect x="761" y="300" width="15" height="15"/>
+    <rect x="525" y="439" width="6" height="15"/>
+    <rect x="525" y="480" width="6" height="15"/>
+    <rect x="525" y="499" width="6" height="15"/>
+    <rect x="525" y="519" width="6" height="15"/>
+    <rect x="525" y="538" width="6" height="15"/>
+    <circle cx="561" cy="451" r="12"/>
+    <circle cx="605" cy="416" r="12"/>
+    <rect x="684" y="413" width="17" height="16"/>
+    <rect x="687" y="416" width="12" height="12"/>
+    <rect x="684" y="483" width="17" height="16"/>
+    <rect x="687" y="484" width="12" height="12"/>
+    <rect x="660" y="439" width="15" height="19"/>
+    <rect x="660" y="463" width="15" height="17"/>
+    <rect x="711" y="439" width="13" height="19"/>
+    <rect x="711" y="463" width="13" height="17"/>
+    <ellipse cx="691" cy="457" rx="22" ry="32"/>
+    <rect x="710" y="596" width="22" height="23"/>
+    <rect x="714" y="599" width="15" height="16"/>
+    <rect x="710" y="633" width="22" height="23"/>
+    <rect x="714" y="636" width="15" height="16"/>
+    <rect x="611" y="548" width="92" height="29"/>
+    <rect x="615" y="551" width="33" height="23"/>
+    <rect x="649" y="551" width="33" height="23"/>
+    <rect x="612" y="580" width="29" height="84"/>
+    <line x1="612" y1="596" x2="641" y2="596"/>
+    <line x1="612" y1="612" x2="641" y2="612"/>
+    <line x1="612" y1="636" x2="641" y2="636"/>
+    <rect x="653" y="591" width="47" height="67"/>
+    <rect x="611" y="714" width="65" height="6"/>
+  </g>
+
+  <g id="bathroom-fixtures" fill="none" stroke="#333" stroke-width="1">
+    <rect x="256" y="304" width="19" height="55"/>
+    <rect x="259" y="308" width="13" height="47"/>
+    <rect x="256" y="480" width="19" height="65"/>
+    <rect x="259" y="484" width="13" height="55"/>
+    <rect x="256" y="697" width="19" height="83"/>
+    <rect x="260" y="703" width="12" height="73"/>
+    <rect x="256" y="300" width="19" height="6"/>
+    <rect x="256" y="473" width="19" height="6"/>
+    <rect x="256" y="691" width="19" height="6"/>
+    <rect x="256" y="780" width="19" height="6"/>
+    <rect x="275" y="304" width="6" height="6"/>
+    <rect x="275" y="473" width="6" height="6"/>
+    <rect x="275" y="691" width="6" height="6"/>
+    <rect x="275" y="780" width="6" height="6"/>
+    <rect x="294" y="300" width="25" height="6"/>
+    <rect x="294" y="473" width="25" height="6"/>
+    <rect x="294" y="691" width="25" height="6"/>
+    <rect x="294" y="780" width="25" height="6"/>
+    <rect x="300" y="508" width="25" height="33"/>
+    <ellipse cx="313" cy="522" rx="9" ry="13"/>
+    <rect x="304" y="505" width="17" height="4"/>
+    <rect x="352" y="714" width="38" height="25"/>
+    <ellipse cx="371" cy="726" rx="12" ry="9"/>
+    <rect x="404" y="703" width="16" height="15"/>
+    <rect x="404" y="777" width="16" height="12"/>
+    <rect x="422" y="777" width="90" height="12"/>
+    <rect x="512" y="777" width="90" height="12"/>
+    <rect x="602" y="780" width="76" height="9"/>
+    <rect x="691" y="780" width="86" height="9"/>
+    <rect x="800" y="305" width="19" height="26"/>
+    <rect x="803" y="308" width="13" height="20"/>
+    <rect x="822" y="305" width="19" height="26"/>
+    <rect x="825" y="308" width="13" height="20"/>
+    <rect x="852" y="333" width="28" height="58"/>
+    <rect x="857" y="337" width="19" height="25"/>
+    <rect x="860" y="340" width="13" height="19"/>
+    <rect x="857" y="368" width="19" height="19"/>
+    <rect x="860" y="371" width="13" height="12"/>
+    <rect x="852" y="413" width="28" height="41"/>
+    <rect x="857" y="416" width="19" height="33"/>
+    <rect x="860" y="419" width="13" height="26"/>
+    <circle cx="867" cy="425" r="3"/>
+    <circle cx="867" cy="435" r="3"/>
+    <rect x="860" y="444" width="13" height="4"/>
+    <rect x="800" y="305" width="6" height="6"/>
+    <rect x="800" y="525" width="6" height="6"/>
+    <rect x="800" y="545" width="6" height="6"/>
+    <rect x="800" y="777" width="6" height="6"/>
+    <rect x="980" y="777" width="19" height="6"/>
+    <rect x="980" y="787" width="19" height="15"/>
+    <rect x="983" y="790" width="13" height="9"/>
+  </g>
+
+  <g id="dashed-clearances" fill="none" stroke="#aaa" stroke-width="1">
+    <circle cx="758" cy="326" r="10"/>
+    <circle cx="758" cy="355" r="10"/>
+    <circle cx="758" cy="386" r="10"/>
+    <circle cx="561" cy="451" r="15"/>
+    <circle cx="605" cy="416" r="15"/>
+    <circle cx="620" cy="761" r="15"/>
+    <circle cx="324" cy="737" r="15"/>
+    <rect x="749" y="301" width="29" height="26"/>
+    <rect x="749" y="333" width="29" height="26"/>
+    <rect x="749" y="365" width="29" height="26"/>
+    <rect x="749" y="397" width="29" height="26"/>
+    <rect x="749" y="429" width="29" height="26"/>
+    <rect x="749" y="461" width="29" height="26"/>
+    <rect x="749" y="493" width="29" height="26"/>
+    <rect x="749" y="525" width="29" height="26"/>
+    <rect x="748" y="300" width="32" height="28"/>
+    <rect x="748" y="333" width="32" height="28"/>
+    <rect x="748" y="365" width="32" height="28"/>
+    <rect x="748" y="397" width="32" height="28"/>
+    <rect x="748" y="429" width="32" height="28"/>
+    <rect x="748" y="461" width="32" height="28"/>
+    <rect x="748" y="493" width="32" height="28"/>
+    <rect x="748" y="525" width="32" height="28"/>
+    <rect x="896" y="551" width="79" height="36"/>
+    <line x1="896" y1="551" x2="975" y2="588"/>
+    <line x1="975" y1="551" x2="896" y2="588"/>
+    <rect x="896" y="691" width="79" height="55"/>
+    <line x1="896" y1="691" x2="975" y2="746"/>
+    <line x1="975" y1="691" x2="896" y2="746"/>
+  </g>
+
+  <g id="staircase" fill="none" stroke="#222" stroke-width="1">
+    <rect x="800" y="601" width="90" height="124"/>
+    <line x1="842" y1="601" x2="842" y2="725"/>
+    <line x1="847" y1="601" x2="847" y2="725"/>
+    <line x1="800" y1="612" x2="890" y2="612"/>
+    <line x1="800" y1="624" x2="890" y2="624"/>
+    <line x1="800" y1="636" x2="890" y2="636"/>
+    <line x1="800" y1="649" x2="890" y2="649"/>
+    <line x1="800" y1="660" x2="890" y2="660"/>
+    <line x1="800" y1="672" x2="890" y2="672"/>
+    <line x1="800" y1="684" x2="890" y2="684"/>
+    <line x1="800" y1="697" x2="890" y2="697"/>
+    <line x1="800" y1="708" x2="890" y2="708"/>
+    <line x1="800" y1="720" x2="890" y2="720"/>
+    <polyline points="800 601 800 740 890 740 890 601"/>
+    <polyline points="806 601 806 725 884 725 884 601"/>
+    <polyline points="812 601 812 719 877 719 877 601"/>
+    <polyline points="819 601 819 713 870 713 870 601"/>
+    <polyline points="825 601 825 707 864 707 864 601"/>
+    <polyline points="831 601 831 700 858 700 858 601"/>
+    <polyline points="836 601 836 694 852 694 852 601"/>
+    <polyline points="842 601 842 688 847 688 847 601"/>
+    <line x1="800" y1="740" x2="800" y2="777"/>
+    <line x1="890" y1="740" x2="890" y2="777"/>
+  </g>
+
+  <g id="dimension-lines" fill="none" stroke="#333" stroke-width="1">
+    <line x1="116" y1="300" x2="116" y2="791" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="102" y1="300" x2="243" y2="300"/>
+    <line x1="102" y1="548" x2="243" y2="548"/>
+    <line x1="102" y1="596" x2="243" y2="596"/>
+    <line x1="102" y1="685" x2="243" y2="685"/>
+    <line x1="102" y1="791" x2="243" y2="791"/>
+    <line x1="116" y1="300" x2="116" y2="548" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="116" y1="548" x2="116" y2="596" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="116" y1="596" x2="116" y2="685" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="116" y1="685" x2="116" y2="791" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="230" y1="300" x2="230" y2="791"/>
+    <line x1="223" y1="300" x2="243" y2="300"/>
+    <line x1="223" y1="361" x2="243" y2="361"/>
+    <line x1="223" y1="432" x2="243" y2="432"/>
+    <line x1="223" y1="480" x2="243" y2="480"/>
+    <line x1="223" y1="548" x2="243" y2="548"/>
+    <line x1="223" y1="596" x2="243" y2="596"/>
+    <line x1="223" y1="685" x2="243" y2="685"/>
+    <line x1="223" y1="740" x2="243" y2="740"/>
+    <line x1="223" y1="791" x2="243" y2="791"/>
+    <line x1="256" y1="279" x2="512" y2="279" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="269" y1="272" x2="269" y2="300"/>
+    <line x1="329" y1="272" x2="329" y2="300"/>
+    <line x1="425" y1="272" x2="425" y2="300"/>
+    <line x1="480" y1="272" x2="480" y2="300"/>
+    <line x1="269" y1="279" x2="329" y2="279" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="425" y1="279" x2="480" y2="279" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="516" y1="259" x2="775" y2="259" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="516" y1="253" x2="516" y2="300"/>
+    <line x1="775" y1="253" x2="775" y2="300"/>
+    <line x1="800" y1="269" x2="896" y2="269" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="800" y1="262" x2="800" y2="305"/>
+    <line x1="896" y1="262" x2="896" y2="305"/>
+    <line x1="269" y1="671" x2="512" y2="671" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="269" y1="663" x2="269" y2="685"/>
+    <line x1="512" y1="663" x2="512" y2="685"/>
+    <line x1="525" y1="700" x2="777" y2="700" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="525" y1="694" x2="525" y2="710"/>
+    <line x1="777" y1="694" x2="777" y2="710"/>
+    <line x1="800" y1="748" x2="890" y2="748" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="896" y1="748" x2="979" y2="748" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="800" y1="740" x2="800" y2="755"/>
+    <line x1="890" y1="740" x2="890" y2="755"/>
+    <line x1="896" y1="740" x2="896" y2="755"/>
+    <line x1="979" y1="740" x2="979" y2="755"/>
+    <line x1="444" y1="519" x2="612" y2="519" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="444" y1="512" x2="444" y2="545"/>
+    <line x1="612" y1="512" x2="612" y2="545"/>
+    <line x1="444" y1="519" x2="612" y2="519" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="444" y1="580" x2="444" y2="685"/>
+    <line x1="436" y1="580" x2="452" y2="580"/>
+    <line x1="436" y1="685" x2="452" y2="685"/>
+    <line x1="532" y1="305" x2="532" y2="439" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="532" y1="439" x2="532" y2="545" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="444" y1="700" x2="444" y2="780" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="508" y1="700" x2="508" y2="780" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="700" y1="700" x2="700" y2="780" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="205" y1="444" x2="205" y2="545" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="205" y1="596" x2="205" y2="685" marker-start="url(#dimension-tick)" marker-end="url(#dimension-tick)"/>
+    <line x1="196" y1="444" x2="243" y2="444"/>
+    <line x1="196" y1="545" x2="243" y2="545"/>
+    <line x1="196" y1="596" x2="243" y2="596"/>
+    <line x1="196" y1="685" x2="243" y2="685"/>
+  </g>
+
+  <g id="axis-bubbles" fill="white" stroke="#777" stroke-width="1">
+    <circle cx="87" cy="300" r="15"/>
+    <circle cx="87" cy="548" r="15"/>
+    <circle cx="87" cy="596" r="15"/>
+    <circle cx="87" cy="685" r="15"/>
+    <circle cx="87" cy="791" r="15"/>
+  </g>
+
+  <g id="axis-labels" fill="#222" font-family="Arial, sans-serif" font-size="22" text-anchor="middle">
+    <text x="87" y="308">1</text>
+    <text x="87" y="556">2</text>
+    <text x="87" y="604">3</text>
+    <text x="87" y="693">4</text>
+    <text x="87" y="799">5</text>
+  </g>
+
+  <g id="dimension-labels" fill="#222" font-family="Arial, sans-serif" text-anchor="middle" font-size="9">
+    <text x="122" y="425" font-size="19" transform="rotate(-90 122 425)">16′-5″</text>
+    <text x="122" y="622" font-size="19" transform="rotate(-90 122 622)">5′-11<tspan baseline-shift="super" font-size="7">7</tspan>/<tspan baseline-shift="sub" font-size="7">2</tspan>″</text>
+    <text x="122" y="740" font-size="19" transform="rotate(-90 122 740)">6′-11″</text>
+    <text x="150" y="572" font-size="19" transform="rotate(-90 150 572)">3′-2<tspan baseline-shift="super" font-size="7">1</tspan>/<tspan baseline-shift="sub" font-size="7">2</tspan>″</text>
+    <text x="148" y="479" font-size="7" text-anchor="start">PLUMBING<tspan x="156" dy="9">SUPPLY</tspan></text>
+    <text x="148" y="708" font-size="7" text-anchor="start">PLUMBING<tspan x="156" dy="9">SUPPLY</tspan></text>
+    <text x="294" y="278">7′-4″</text>
+    <text x="378" y="276">6′-4″</text>
+    <text x="452" y="278">3′-4″</text>
+    <text x="644" y="257">14′-0″</text>
+    <text x="644" y="281">17′-3″</text>
+    <text x="844" y="268">7′-4″</text>
+    <text x="844" y="285">6′-4″</text>
+    <text x="294" y="669">11′-5″</text>
+    <text x="444" y="669">13′-4″</text>
+    <text x="644" y="699">7′-4″</text>
+    <text x="844" y="746">6′-2″</text>
+    <text x="937" y="746">4′-0″</text>
+    <text x="844" y="282" font-size="7">CLG.</text>
+    <text x="844" y="564" font-size="7">WATER TANK<tspan x="844" dy="9">TREAT ROOM</tspan><tspan x="844" dy="9">MUST BE ABOVE</tspan></text>
+    <text x="876" y="807" font-size="9">COMMON LOBBY</text>
+  </g>
+
+  <g id="room-labels" fill="#222" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">
+    <text x="365" y="340">MASTER BEDROOM<tspan x="365" dy="10">16′-1″x11′-3″</tspan></text>
+    <text x="644" y="394">FAMILY LOUNGE<tspan x="644" dy="10">17′-3″x15′-6″</tspan></text>
+    <text x="825" y="394">KITCHEN<tspan x="825" dy="10">7′-2″x15′-4″</tspan></text>
+    <text x="311" y="496">TOILET<tspan x="311" dy="10">8′-0″x7′-6″</tspan></text>
+    <text x="313" y="614">BEDROOM<tspan x="313" dy="10">11′-0″x10′-1″</tspan></text>
+    <text x="480" y="614">GUEST ROOM<tspan x="480" dy="10">11′-0″x10′-8″</tspan></text>
+    <text x="678" y="604">FAMILY LOUNGE<tspan x="678" dy="10">11′-1″x11′-4″</tspan></text>
+    <text x="352" y="752">TOILET<tspan x="352" dy="10">11′-3″x9′-5″</tspan></text>
+    <text x="577" y="743">TOILET<tspan x="577" dy="10">12′-3″x9′-5″</tspan></text>
+    <text x="881" y="809" font-size="9">COMMON LOBBY</text>
+    <text x="212" y="377" transform="rotate(-90 212 377)">BALCONY</text>
+    <text x="201" y="604" transform="rotate(-90 201 604)">BALCONY</text>
+    <text x="496" y="380" font-size="7" transform="rotate(-90 496 380)">BALCONY</text>
+    <text x="444" y="749" font-size="7" transform="rotate(-90 444 749)">BALCONY</text>
+    <text x="508" y="749" font-size="7" transform="rotate(-90 508 749)">BALCONY</text>
+    <text x="666" y="755" font-size="7" transform="rotate(-90 666 755)">BALCONY</text>
+    <text x="495" y="740" font-size="7" transform="rotate(-90 495 740)">CLG.</text>
+    <text x="737" y="752" font-size="7">ENTRY<tspan x="737" dy="9">VOID</tspan></text>
+  </g>
+
+  <g id="equipment-labels" fill="#111" font-family="Arial, sans-serif" font-size="9" text-anchor="middle">
+    <g fill="white" stroke="#222" stroke-width="1">
+      <rect x="259" y="373" width="25" height="10"/>
+      <rect x="440" y="304" width="25" height="10"/>
+      <rect x="630" y="317" width="25" height="10"/>
+      <rect x="825" y="308" width="25" height="12"/>
+      <rect x="265" y="465" width="20" height="10"/>
+      <rect x="444" y="464" width="20" height="10"/>
+      <rect x="399" y="537" width="20" height="10"/>
+      <rect x="449" y="537" width="20" height="10"/>
+      <rect x="226" y="460" width="19" height="12"/>
+      <rect x="226" y="598" width="19" height="12"/>
+      <rect x="404" y="704" width="19" height="10"/>
+      <rect x="569" y="704" width="20" height="10"/>
+      <rect x="612" y="723" width="20" height="10"/>
+    </g>
+    <text x="272" y="381">W3</text>
+    <text x="452" y="313">W1</text>
+    <text x="642" y="326">W2</text>
+    <text x="838" y="317">W2</text>
+    <text x="275" y="473">D1</text>
+    <text x="454" y="472">D2</text>
+    <text x="409" y="545">D3</text>
+    <text x="459" y="545">D2</text>
+    <text x="235" y="468">D1</text>
+    <text x="235" y="606">W1</text>
+    <text x="413" y="712">D1</text>
+    <text x="579" y="712">D1</text>
+    <text x="622" y="732">D3</text>
+  </g>
+
+  <g id="window-tags" fill="#222" font-family="Arial, sans-serif" font-size="7" text-anchor="middle">
+    <text x="303" y="311">W1</text>
+    <text x="452" y="311">W1</text>
+    <text x="644" y="326">W2</text>
+    <text x="841" y="317">W2</text>
+    <text x="303" y="475">W1</text>
+    <text x="455" y="473">D2</text>
+    <text x="410" y="547">D2</text>
+    <text x="459" y="547">D2</text>
+    <text x="235" y="468">D1</text>
+    <text x="235" y="606">D1</text>
+    <text x="413" y="712">D1</text>
+    <text x="579" y="712">D1</text>
+    <text x="622" y="732">D3</text>
+  </g>
+
+  <g id="drawing-title" fill="#222" font-family="Arial, sans-serif" font-size="9">
+    <text x="25" y="803">COMMUNAL Lobby</text>
+  </g>
+</svg>

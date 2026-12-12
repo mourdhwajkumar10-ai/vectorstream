@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <g id="window-double-single">
+      <path d="M0 46H8V62H0ZM63 46H70V62H63Z" fill="#fff" stroke="#333" stroke-width="1"/>
+      <path d="M8 46H63V62H8Z" fill="#fff" stroke="#333" stroke-width="1"/>
+      <path d="M8 52H63V55H8Z" fill="#fff" stroke="#333" stroke-width="1"/>
+      <path d="M2 46H5V50H2ZM65 46H68V50H65ZM2 58H5V62H2ZM65 58H68V62H65Z" fill="#fff" stroke="#333" stroke-width="1"/>
+    </g>
+    <g id="window-double-double">
+      <path d="M0 46H8V62H0ZM63 46H70V62H63Z" fill="#fff" stroke="#333" stroke-width="1"/>
+      <path d="M8 46H63V62H8Z" fill="#fff" stroke="#333" stroke-width="1"/>
+      <path d="M8 52H63V55H8Z" fill="#fff" stroke="#333" stroke-width="1"/>
+      <path d="M2 46H5V50H2ZM65 46H68V50H65ZM2 58H5V62H2ZM65 58H68V62H65Z" fill="#fff" stroke="#333" stroke-width="1"/>
+    </g>
+  </defs>
+  <g id="background">
+    <path d="M0 46H1024V978H0Z" fill="#fff"/>
+  </g>
+  <g id="floor-areas" stroke="#333" stroke-width="1">
+    <path d="M91 46H1024V978H91Z" fill="#b2b2b2"/>
+    <path d="M110 65H308V366H110Z" fill="#c0bdff"/>
+    <path d="M327 65H521V190H327Z" fill="#c0bdff"/>
+    <path d="M327 208H521V366H327Z" fill="#c0bdff"/>
+    <path d="M539 65H1005V567H539Z" fill="#fff0e4"/>
+    <path d="M110 384H529V567H110Z" fill="#fff0e4"/>
+    <path d="M110 585H530V959H110Z" fill="#fff0e4"/>
+    <path d="M549 585H1005V959H549Z" fill="#fff0e4"/>
+  </g>
+  <g id="door-openings" fill="#fff">
+    <path d="M308 74H327V165H308Z"/>
+    <path d="M217 366H315V384H217Z"/>
+    <path d="M426 366H524V384H426Z"/>
+    <path d="M407 567H505V585H407Z"/>
+    <path d="M572 567H670V585H572Z"/>
+    <path d="M0 407H110V499H0Z"/>
+  </g>
+  <g id="door-thresholds" fill="#fff" stroke="#333" stroke-width="1">
+    <path d="M308 74H327V165H308Z" stroke-dasharray="7 5"/>
+    <path d="M217 366H315V384H217Z" stroke-dasharray="7 5"/>
+    <path d="M426 366H524V384H426Z" stroke-dasharray="7 5"/>
+    <path d="M407 567H505V585H407Z" stroke-dasharray="7 5"/>
+    <path d="M572 567H670V585H572Z" stroke-dasharray="7 5"/>
+    <path d="M0 407H110V499H0Z" stroke-dasharray="7 5"/>
+  </g>
+  <g id="door-leaves" fill="#fff" stroke="#333" stroke-width="1">
+    <path d="M217 74H308V79H217Z"/>
+    <path d="M0 407H110V412H1Z"/>
+    <path d="M308 384H312V476H308Z"/>
+    <path d="M516 384H521V476H516Z"/>
+    <path d="M407 567H411V585H407Z"/>
+    <path d="M500 585H504V677H500Z"/>
+    <path d="M574 585H579V677H574Z"/>
+  </g>
+  <g id="door-swing-arcs" fill="#fff" stroke="#333" stroke-width="1">
+    <path d="M217 77H308V165" fill="none"/>
+    <path d="M217 77A91 91 0 0 0 308 168" fill="none"/>
+    <path d="M0 412H91V499" fill="none"/>
+    <path d="M0 412A91 91 0 0 0 91 499" fill="none"/>
+    <path d="M312 384V476" fill="none"/>
+    <path d="M430 384A91 91 0 0 0 521 476" fill="none"/>
+    <path d="M411 585A89 89 0 0 0 500 674" fill="none"/>
+    <path d="M579 585V677" fill="none"/>
+    <path d="M670 585A91 91 0 0 1 579 676" fill="none"/>
+  </g>
+  <g id="windows" stroke="#333" stroke-width="1">
+    <path d="M462 46H467V65H462ZM503 46H508V65H503ZM662 46H667V65H662ZM800 46H805V65H800ZM821 46H826V65H821ZM958 46H963V65H958Z" fill="#fff"/>
+    <path d="M467 46H503V65H467Z" fill="#fff"/>
+    <path d="M667 46H800V65H667Z" fill="#fff"/>
+    <path d="M826 46H958V65H826Z" fill="#fff"/>
+    <path d="M1005 85H1024V91H1005ZM1005 221H1024V226H1005ZM1014 91H1024V221H1014Z" fill="#fff"/>
+    <path d="M465 46V65M505 46V65M665 46V65M802 46V65M823 46V65M960 46V65M1008 87H1024M1008 224H1024M1018 91V221" fill="none"/>
+    <use href="#window-double-single" transform="translate(467 1)"/>
+    <use href="#window-double-single" transform="translate(667 1)"/>
+    <use href="#window-double-single" transform="translate(826 1)"/>
+    <use href="#window-double-single" transform="rotate(90 410 495)"/>
+    <use href="#window-double-single" transform="rotate(-90 500.5 -126.5)"/>
+    <use href="#window-double-single" transform="translate(315 913)"/>
+    <use href="#window-double-single" transform="translate(593 913)"/>
+  </g>
+  <g id="window-and-door-jambs" fill="none" stroke="#333" stroke-width="1">
+    <path d="M110 366H217V384H110ZM315 366H426V384H315ZM524 366H539V384H524Z" stroke-dasharray="8 5"/>
+    <path d="M110 567H407V585H110ZM505 567H572V585H505ZM670 567H1005V585H670Z" stroke-dasharray="8 5"/>
+    <path d="M308 65H327V74H308ZM308 165H327V172H308Z" fill="#fff"/>
+    <path d="M308 69H327M308 169H327M313 74V77H322V74M313 165V162H322V165"/>
+    <path d="M91 404H110V412H91ZM91 496H110V503H91Z" fill="#fff"/>
+    <path d="M91 407H110M91 500H110M96 412V416H105V412M96 496V492H105V496"/>
+    <path d="M217 366H221V384H217ZM310 366H315V384H310ZM426 366H431V384H426ZM520 366H524V384H520Z" fill="#fff"/>
+    <path d="M407 567H411V585H407ZM500 567H505V585H500ZM572 567H577V585H572ZM665 567H670V585H665Z" fill="#fff"/>
+  </g>
+  <g id="wall-edge-accents">
+    <path d="M91 46H110L91 65ZM91 978V959L110 978ZM1024 46V65H1005ZM1024 978V959L1005 978Z" fill="#c2c2c2"/>
+    <path d="M91 46 110 65M91 978 110 959M1024 46 1005 65M1024 978 1005 959" fill="none" stroke="#d1d1d1" stroke-width="1"/>
+  </g>
+  <g id="room-labels" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle">
+    <text x="211" y="230" data-ocr="PH/KHH">PH/KHH</text>
+    <text x="420" y="139" data-ocr="Sauna">Sauna</text>
+    <text x="424" y="298" data-ocr="WC">WC</text>
+    <text x="776" y="308" data-ocr="OH">OH</text>
+    <text x="342" y="481" data-ocr="ET">ET</text>
+    <text x="320" y="778" data-ocr="K">K</text>
+    <text x="776" y="778" data-ocr="MH">MH</text>
+  </g>
+</svg>

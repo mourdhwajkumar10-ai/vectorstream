@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Furnished residential floor plan with two 12/12 bath suites, rooms, windows, doors, stairs and north direction.</title>
+  <defs>
+    <pattern id="wall-hatching" width="7" height="7" patternUnits="userSpaceOnUse" x="0" y="166">
+      <path d="M-1 1 1-1M0 7 7 0M6 8 8 6" fill="none" stroke="#222" stroke-width="1"/>
+    </pattern>
+    <marker id="direction-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#000" font-size="84.765625%"/>
+    </marker>
+    <g id="double-marked-door" stroke="#000" stroke-width="1" fill="#fff">
+      <polygon points="0 166 0 170 42 170 42 166"/>
+      <line x1="0" y1="168" x2="42" y2="168"/>
+      <line x1="0" y1="166" x2="0" y2="170" stroke-width="2"/>
+      <line x1="42" y1="166" x2="42" y2="170" stroke-width="2"/>
+    </g>
+    <g id="four-square-symbol" fill="none" stroke="#000" stroke-width="1">
+      <rect width="11" height="11" y="166"/>
+      <line x1="0" y1="166" x2="11" y2="177"/>
+      <line x1="11" y1="166" x2="0" y2="177"/>
+    </g>
+    <g id="plant-symbol" fill="none" stroke="#c4c4c4" stroke-width="1">
+      <circle r="4" cy="166"/>
+      <path d="M0 166-6 155 0 160 4 153 4 161 11 157 7 164 13 166 6 169 9 175 2 171 0 179-2 171-8 175-6 168-13 166-6 163-11 157Z"/>
+    </g>
+  </defs>
+
+  <g id="exterior-walls" stroke="#000" stroke-width="1" fill="url(#wall-hatching)">
+    <path fill-rule="evenodd" d="M37 315H108V270L161 193H290L349 270V356H643V315H948V838H37ZM50 328V824H934V328H656V370H333V275L281 207H170L123 275V328Z"/>
+  </g>
+
+  <g id="interior-walls" stroke="#000" stroke-width="1" fill="url(#wall-hatching)">
+    <rect x="355" y="370" width="7" height="291"/>
+    <rect x="50" y="536" width="305" height="8"/>
+    <rect x="50" y="585" width="164" height="7"/>
+    <rect x="210" y="543" width="7" height="165"/>
+    <rect x="185" y="707" width="177" height="7"/>
+    <rect x="185" y="714" width="7" height="110"/>
+    <rect x="358" y="609" width="576" height="7"/>
+    <rect x="644" y="616" width="7" height="208"/>
+  </g>
+
+  <g id="structural-blocks" fill="#000">
+    <rect x="177" y="193" width="37" height="14"/>
+    <rect x="232" y="193" width="38" height="14"/>
+    <rect x="110" y="250" width="13" height="18" transform="translate(163 -22) rotate(34)"/>
+    <rect x="310" y="250" width="13" height="18" transform="translate(-96 250) rotate(-39)"/>
+    <rect x="391" y="356" width="7" height="14"/>
+    <rect x="468" y="356" width="7" height="14"/>
+    <rect x="513" y="356" width="7" height="14"/>
+    <rect x="589" y="356" width="7" height="14"/>
+    <rect x="674" y="315" width="38" height="14"/>
+    <rect x="745" y="315" width="38" height="14"/>
+    <rect x="812" y="315" width="38" height="14"/>
+    <rect x="877" y="315" width="38" height="14"/>
+    <rect x="37" y="377" width="13" height="50"/>
+    <rect x="37" y="466" width="13" height="50"/>
+    <rect x="37" y="660" width="13" height="42"/>
+    <rect x="37" y="750" width="13" height="42"/>
+    <rect x="934" y="345" width="14" height="40"/>
+    <rect x="934" y="552" width="14" height="40"/>
+    <rect x="934" y="644" width="14" height="37"/>
+    <rect x="934" y="714" width="14" height="40"/>
+    <rect x="126" y="824" width="38" height="14"/>
+    <rect x="214" y="824" width="38" height="14"/>
+    <rect x="401" y="824" width="38" height="14"/>
+    <rect x="457" y="824" width="38" height="14"/>
+    <rect x="550" y="824" width="38" height="14"/>
+    <rect x="614" y="824" width="38" height="14"/>
+    <rect x="210" y="536" width="7" height="7"/>
+    <rect x="258" y="536" width="7" height="7"/>
+    <rect x="210" y="581" width="7" height="7"/>
+    <rect x="210" y="688" width="7" height="7"/>
+    <rect x="240" y="707" width="7" height="7"/>
+    <rect x="277" y="707" width="7" height="7"/>
+    <rect x="420" y="609" width="7" height="7"/>
+    <rect x="696" y="609" width="7" height="7"/>
+    <rect x="732" y="609" width="7" height="7"/>
+  </g>
+
+  <g id="exterior-windows" fill="#fff" stroke="#000" stroke-width="1">
+    <rect x="177" y="193" width="37" height="14"/>
+    <line x1="177" y1="200" x2="214" y2="200"/>
+    <rect x="232" y="193" width="38" height="14"/>
+    <line x1="232" y1="200" x2="270" y2="200"/>
+    <rect x="110" y="250" width="13" height="18" transform="translate(163 -22) rotate(34)"/>
+    <line x1="116" y1="250" x2="116" y2="268"/>
+    <rect x="310" y="250" width="13" height="18" transform="translate(-96 250) rotate(-39)"/>
+    <line x1="316" y1="250" x2="316" y2="268"/>
+    <rect x="37" y="377" width="13" height="50"/>
+    <line x1="43" y1="377" x2="43" y2="427"/>
+    <rect x="37" y="466" width="13" height="50"/>
+    <line x1="43" y1="466" x2="43" y2="516"/>
+    <rect x="37" y="660" width="13" height="42"/>
+    <line x1="43" y1="660" x2="43" y2="702"/>
+    <rect x="37" y="750" width="13" height="42"/>
+    <line x1="43" y1="750" x2="43" y2="792"/>
+    <rect x="674" y="315" width="38" height="14"/>
+    <line x1="674" y1="322" x2="712" y2="322"/>
+    <rect x="745" y="315" width="38" height="14"/>
+    <line x1="745" y1="322" x2="783" y2="322"/>
+    <rect x="812" y="315" width="38" height="14"/>
+    <line x1="812" y1="322" x2="850" y2="322"/>
+    <rect x="877" y="315" width="38" height="14"/>
+    <line x1="877" y1="322" x2="915" y2="322"/>
+    <rect x="934" y="345" width="14" height="40"/>
+    <line x1="941" y1="345" x2="941" y2="385"/>
+    <rect x="934" y="552" width="14" height="40"/>
+    <line x1="941" y1="552" x2="941" y2="592"/>
+    <rect x="934" y="714" width="14" height="40"/>
+    <line x1="941" y1="714" x2="941" y2="754"/>
+    <rect x="126" y="824" width="38" height="14"/>
+    <line x1="126" y1="831" x2="164" y2="831"/>
+    <rect x="214" y="824" width="38" height="14"/>
+    <line x1="214" y1="831" x2="252" y2="831"/>
+    <rect x="401" y="824" width="38" height="14"/>
+    <line x1="401" y1="831" x2="439" y2="831"/>
+    <rect x="457" y="824" width="38" height="14"/>
+    <line x1="457" y1="831" x2="495" y2="831"/>
+    <rect x="550" y="824" width="38" height="14"/>
+    <line x1="550" y1="831" x2="588" y2="831"/>
+  </g>
+
+  <g id="interior-door-openings" fill="#fff">
+    <rect x="258" y="535" width="40" height="9"/>
+    <rect x="210" y="545" width="7" height="36"/>
+    <rect x="210" y="592" width="7" height="96"/>
+    <rect x="240" y="706" width="37" height="8"/>
+    <rect x="381" y="608" width="84" height="8"/>
+    <rect x="696" y="608" width="37" height="8"/>
+    <rect x="934" y="644" width="14" height="37"/>
+    <rect x="519" y="823" width="31" height="7"/>
+  </g>
+  <g id="interior-door-leaves" fill="none" stroke="#000" stroke-width="2" font-size="19">
+    <line x1="298" y1="536" x2="280" y2="506"/>
+    <line x1="210" y1="545" x2="179" y2="562"/>
+    <line x1="210" y1="688" x2="179" y2="672"/>
+    <line x1="281" y1="714" x2="263" y2="744"/>
+    <line x1="381" y1="609" x2="401" y2="578"/>
+    <line x1="464" y1="609" x2="445" y2="578"/>
+    <line x1="696" y1="616" x2="716" y2="646"/>
+    <line x1="934" y1="644" x2="900" y2="662"/>
+    <line x1="519" y1="824" x2="504" y2="790"/>
+    <line x1="395" y1="370" x2="426" y2="392"/>
+    <line x1="468" y1="370" x2="449" y2="404"/>
+    <line x1="515" y1="370" x2="547" y2="392"/>
+    <line x1="589" y1="370" x2="570" y2="404"/>
+    <use href="#double-marked-door" transform="rotate(90 1 536)"/>
+    <use href="#double-marked-door" transform="translate(298 370)"/>
+    <use href="#double-marked-door" transform="translate(210 380)"/>
+    <use href="#double-marked-door" transform="translate(210 522)"/>
+    <use href="#double-marked-door" transform="translate(281 548)"/>
+    <use href="#double-marked-door" transform="translate(381 443)"/>
+    <use href="#double-marked-door" transform="translate(464 443)"/>
+    <use href="#double-marked-door" transform="translate(696 443)"/>
+    <use href="#double-marked-door" transform="rotate(90 240 884)"/>
+    <use href="#double-marked-door" transform="translate(519 658)"/>
+    <use href="#double-marked-door" transform="translate(395 214)"/>
+    <use href="#double-marked-door" transform="translate(515 214)"/>
+  </g>
+
+  <g id="bedroom-dining-area" fill="none" stroke="#c4c4c4" stroke-width="1">
+    <circle cx="226" cy="295" r="30"/>
+    <circle cx="226" cy="295" r="24"/>
+    <circle cx="226" cy="295" r="2"/>
+    <path d="M220 270 222 260 231 260 234 270M220 320 222 330 231 330 234 320M201 289 191 291 191 300 201 302M251 289 261 291 261 300 251 302"/>
+    <path d="M220 239 220 255Q226 261 234 255L234 239ZM220 355 220 339Q226 333 234 339L234 355Z"/>
+    <path d="M165 289 185 287 186 302 165 300ZM266 289 286 291 286 302 266 302Z"/>
+    <path d="M168 291 183 290 183 299 168 298M269 291 283 293 283 299 269 299"/>
+    <use href="#plant-symbol" x="266" y="60"/>
+  </g>
+
+  <g id="kitchen-counters" fill="none" stroke="#c4c4c4" stroke-width="1">
+    <rect x="50" y="328" width="28" height="186"/>
+    <rect x="50" y="328" width="28" height="35"/>
+    <rect x="54" y="333" width="20" height="24"/>
+    <circle cx="64" cy="345" r="8"/>
+    <path d="M57 339 71 352M71 339 57 352"/>
+    <rect x="50" y="364" width="22" height="50"/>
+    <rect x="54" y="370" width="15" height="40"/>
+    <line x1="54" y1="380" x2="69" y2="380"/>
+    <line x1="54" y1="400" x2="69" y2="400"/>
+    <rect x="50" y="450" width="33" height="24"/>
+    <rect x="55" y="454" width="20" height="17"/>
+    <path d="M60 450V444H67V450"/>
+    <rect x="50" y="513" width="180" height="22"/>
+    <line x1="50" y1="516" x2="230" y2="516"/>
+    <line x1="95" y1="516" x2="95" y2="535"/>
+    <line x1="140" y1="516" x2="140" y2="535"/>
+    <line x1="185" y1="516" x2="185" y2="535"/>
+    <rect x="163" y="376" width="35" height="100"/>
+    <rect x="177" y="388" width="12" height="12"/>
+    <circle cx="183" cy="394" r="4"/>
+    <rect x="159" y="475" width="71" height="35"/>
+    <rect x="163" y="479" width="15" height="25"/>
+    <rect x="180" y="479" width="20" height="25"/>
+    <rect x="202" y="479" width="22" height="25"/>
+    <circle cx="170" cy="488" r="2"/>
+    <circle cx="189" cy="488" r="2"/>
+    <circle cx="210" cy="488" r="2"/>
+    <line x1="163" y1="450" x2="198" y2="450"/>
+  </g>
+
+  <g id="bathroom-fixtures" fill="none" stroke="#c4c4c4" stroke-width="1">
+    <rect x="50" y="592" width="33" height="20"/>
+    <rect x="55" y="593" width="24" height="17"/>
+    <rect x="328" y="730" width="25" height="70"/>
+    <ellipse cx="340" cy="744" rx="9" ry="12"/>
+    <ellipse cx="340" cy="780" rx="9" ry="12"/>
+    <line x1="333" y1="730" x2="333" y2="750"/>
+    <line x1="348" y1="730" x2="348" y2="750"/>
+    <line x1="333" y1="767" x2="333" y2="795"/>
+    <line x1="348" y1="767" x2="348" y2="795"/>
+    <rect x="191" y="744" width="11" height="15"/>
+    <path d="M193 784H205Q214 789 205 795H193Z"/>
+    <ellipse cx="201" cy="789" rx="7" ry="4"/>
+    <rect x="60" y="802" width="24" height="20"/>
+    <path d="M61 803 82 820M82 803 61 820"/>
+    <rect x="92" y="802" width="24" height="20"/>
+    <path d="M94 803 114 820M114 803 94 820"/>
+  </g>
+
+  <g id="formal-living-room" fill="none" stroke="#c4c4c4" stroke-width="1">
+    <rect x="750" y="350" width="75" height="35"/>
+    <rect x="757" y="356" width="60" height="25"/>
+    <line x1="750" y1="355" x2="825" y2="355"/>
+    <line x1="757" y1="350" x2="757" y2="385"/>
+    <line x1="817" y1="350" x2="817" y2="385"/>
+    <path d="M703 373Q718 365 734 373L720 397Z"/>
+    <path d="M706 375Q718 370 730 375L720 393Z"/>
+    <rect x="696" y="409" width="33" height="75"/>
+    <rect x="701" y="416" width="24" height="60"/>
+    <line x1="696" y1="409" x2="701" y2="416"/>
+    <line x1="696" y1="484" x2="701" y2="476"/>
+    <line x1="701" y1="416" x2="701" y2="476"/>
+    <circle cx="789" cy="445" r="28"/>
+    <circle cx="789" cy="445" r="24"/>
+    <rect x="770" y="432" width="37" height="25"/>
+    <line x1="789" y1="416" x2="789" y2="474"/>
+    <line x1="761" y1="445" x2="817" y2="445"/>
+    <rect x="904" y="437" width="30" height="54"/>
+    <rect x="910" y="441" width="20" height="44"/>
+    <line x1="904" y1="437" x2="910" y2="441"/>
+    <line x1="904" y1="491" x2="910" y2="485"/>
+    <polygon points="904 437 888 465 904 491"/>
+    <rect x="819" y="590" width="77" height="18" rx="4"/>
+    <rect x="824" y="592" width="67" height="13" rx="2"/>
+    <line x1="819" y1="603" x2="824" y2="605"/>
+    <line x1="891" y1="605" x2="896" y2="603"/>
+  </g>
+
+  <g id="desks-and-storage" fill="none" stroke="#c4c4c4" stroke-width="1">
+    <rect x="50" y="519" width="180" height="15"/>
+    <line x1="95" y1="519" x2="95" y2="535"/>
+    <line x1="140" y1="519" x2="140" y2="535"/>
+    <line x1="185" y1="519" x2="185" y2="535"/>
+    <rect x="330" y="730" width="24" height="70"/>
+    <rect x="333" y="734" width="17" height="24"/>
+    <rect x="333" y="770" width="17" height="24"/>
+    <circle cx="342" cy="744" r="7"/>
+    <circle cx="342" cy="780" r="7"/>
+    <rect x="653" y="701" width="15" height="75"/>
+    <rect x="656" y="705" width="8" height="67"/>
+    <line x1="653" y1="734" x2="668" y2="734"/>
+    <rect x="653" y="776" width="15" height="33"/>
+    <rect x="914" y="746" width="20" height="75" rx="4"/>
+    <rect x="919" y="751" width="14" height="65"/>
+    <line x1="914" y1="780" x2="934" y2="780"/>
+  </g>
+
+  <g id="central-sitting-and-tables" fill="none" stroke="#c4c4c4" stroke-width="1">
+    <rect x="421" y="456" width="105" height="58" rx="29"/>
+    <rect x="426" y="461" width="95" height="48" rx="24"/>
+    <rect x="447" y="465" width="52" height="40"/>
+    <circle cx="451" cy="465" r="2"/>
+    <circle cx="495" cy="465" r="2"/>
+    <circle cx="451" cy="505" r="2"/>
+    <circle cx="495" cy="505" r="2"/>
+    <rect x="448" y="433" width="20" height="20" rx="2"/>
+    <rect x="476" y="433" width="20" height="20" rx="2"/>
+    <rect x="448" y="519" width="20" height="20" rx="2"/>
+    <rect x="476" y="519" width="20" height="20" rx="2"/>
+    <rect x="392" y="475" width="20" height="20" rx="2"/>
+    <rect x="532" y="475" width="20" height="20" rx="2"/>
+    <line x1="448" y1="438" x2="468" y2="438"/>
+    <line x1="476" y1="438" x2="496" y2="438"/>
+    <line x1="448" y1="535" x2="468" y2="535"/>
+    <line x1="476" y1="535" x2="496" y2="535"/>
+    <line x1="396" y1="475" x2="396" y2="495"/>
+    <line x1="548" y1="475" x2="548" y2="495"/>
+  </g>
+
+  <g id="stairs-and-lift" fill="none" stroke="#000" stroke-width="1">
+    <rect x="527" y="616" width="117" height="40"/>
+    <rect x="602" y="656" width="42" height="77"/>
+    <path d="M536 616V656M545 616V656M554 616V656M563 616V656M572 616V656M581 616V656M590 616V656M599 616V656"/>
+    <line x1="602" y1="665" x2="644" y2="665"/>
+    <line x1="602" y1="675" x2="644" y2="675"/>
+    <line x1="602" y1="685" x2="644" y2="685"/>
+    <line x1="602" y1="695" x2="644" y2="695"/>
+    <line x1="602" y1="705" x2="644" y2="705"/>
+    <line x1="602" y1="715" x2="644" y2="715"/>
+    <line x1="602" y1="725" x2="644" y2="725"/>
+    <line x1="602" y1="616" x2="602" y2="656"/>
+    <line x1="527" y1="656" x2="602" y2="656"/>
+  </g>
+
+  <g id="architectural-labels" fill="#111" font-family="Arial, sans-serif" font-size="19">
+    <text x="207" y="435">Eat-in Kitchen</text>
+    <text x="103" y="569">Pantry</text>
+    <text x="94" y="698">Laundry</text>
+    <text x="94" y="720">Storage</text>
+    <text x="240" y="773">1/2 Bath</text>
+    <text x="425" y="726">Entrance</text>
+    <text x="595" y="533">Formal Living</text>
+    <text x="595" y="555">Formal Dining</text>
+    <text x="789" y="677">Family</text>
+    <text x="577" y="733" font-size="15" transform="rotate(-90 577 733)">16 SQ.</text>
+    <text x="597" y="733" font-size="15" transform="rotate(-90 597 733)">17.5/27.7</text>
+  </g>
+
+  <g id="window-labels" fill="#111" font-family="Arial, sans-serif" font-size="11" text-anchor="middle">
+    <text x="226" y="187">BRH 87.50BR 87.50</text>
+    <text x="120" y="226" transform="translate(-136 201) rotate(-56)">BRH 87.50</text>
+    <text x="323" y="225" transform="translate(300 -165) rotate(51)">BRH 87.50</text>
+    <text x="28" y="400" transform="rotate(-90 28 400)">BRH 87.50</text>
+    <text x="28" y="490" transform="rotate(-90 28 490)">BRH 87.50</text>
+    <text x="28" y="680" transform="rotate(-90 28 680)">BRH 87.50</text>
+    <text x="28" y="770" transform="rotate(-90 28 770)">BRH 87.50</text>
+    <text x="696" y="307">BRH 87.50</text>
+    <text x="767" y="307">BRH 87.50</text>
+    <text x="835" y="307">BRH 87.50</text>
+    <text x="903" y="307">BRH 87.50</text>
+    <text x="960" y="364" transform="rotate(-90 960 364)">BRH 87.50</text>
+    <text x="960" y="572" transform="rotate(-90 960 572)">BRH 87.50</text>
+    <text x="960" y="732" transform="rotate(-90 960 732)">BRH 87.50</text>
+    <text x="147" y="852">BRH 87.50</text>
+    <text x="234" y="852">BRH 87.50</text>
+    <text x="420" y="852">BRH 87.50</text>
+    <text x="592" y="852">BRH 87.50</text>
+  </g>
+
+  <g id="north-direction" stroke="#000" stroke-width="1" fill="none" font-size="19">
+    <polygon points="985 230 969 285 985 270 1000 285"/>
+    <line x1="985" y1="230" x2="985" y2="270"/>
+    <text x="984" y="226" text-anchor="middle" fill="#000" stroke="none" font-family="Times New Roman, serif" font-size="24">N</text>
+  </g>
+</svg>

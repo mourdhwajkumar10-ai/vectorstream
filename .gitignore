@@ -1,0 +1,29 @@
+# Virtual environments & caches
+.venv/
+.venv-svg-vllm/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.gradio/
+.config/
+.ipynb_checkpoints/
+.DS_Store
+
+# Runtime logs & generated artifacts
+*.log
+outputs/
+gradio_svg_outputs/
+svg_outputs/
+benchmark_results.json
+
+# Local test images & archives
+sample_data/
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.zip

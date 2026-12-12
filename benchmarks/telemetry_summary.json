@@ -1,0 +1,14 @@
+{
+  "peak_generation_tok_per_sec": 2573.4,
+  "peak_prompt_tok_per_sec": 1062.0,
+  "peak_concurrent_running": 13,
+  "peak_waiting": 0,
+  "peak_gpu_kv_cache_pct": 10.5,
+  "completed_requests": 68,
+  "total_prompt_tokens": 82836,
+  "total_generation_tokens": 684875,
+  "prefix_cache_hits": 41184,
+  "prefix_cache_queries": 82836,
+  "mean_ttft_sec": 0.4417,
+  "mean_itl_ms": 6.411
+}
