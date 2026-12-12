@@ -90,6 +90,7 @@ class ImagingAndConfigTests(unittest.TestCase):
     @unittest.skipUnless(HAS_PIL, "Pillow is not installed in this environment")
     def test_encode_pil_2048_pads_and_flattens_alpha(self) -> None:
         from PIL import Image
+
         from vectorstream.imaging import encode_pil_2048, flatten_alpha
 
         rgba = Image.new("RGBA", (64, 32), (255, 0, 0, 0))

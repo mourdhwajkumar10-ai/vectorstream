@@ -316,7 +316,7 @@ class InferenceEngine:
                             vllm_client,
                         )
                     )
-                    for slot, src in zip(slots, sources)
+                    for slot, src in zip(slots, sources, strict=True)
                 ]
 
                 while True:
