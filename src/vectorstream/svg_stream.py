@@ -128,6 +128,8 @@ class SvgStream(HTMLParser):
         self._css: list[str] = []
 
     def feed(self, data: str) -> None:
+        # Newer Pythons hold text back until more arrives, which would hide the last shapes.
+        self._parse_threshold = 1
         # Removed before any checks, so they can't hide a token that appears once they're gone.
         super().feed(_XML_ILLEGAL_RE.sub("", data))
 
