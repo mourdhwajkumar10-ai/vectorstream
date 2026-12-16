@@ -2,18 +2,23 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import io
+import ipaddress
 import re
+import socket
 import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import httpx
+
 if TYPE_CHECKING:
-    import httpx
     from PIL import Image
 
+_NAT64 = ipaddress.ip_network("64:ff9b::/96")  # carries an IPv4 address in its last 32 bits
 HTTP_URL_RE = re.compile(r"https?://[^\s,<>\"']+", re.IGNORECASE)
 
 
@@ -112,20 +117,28 @@ def flatten_alpha(image: Image.Image) -> Image.Image:
     return white
 
 
-def encode_pil_2048(img: Image.Image) -> str:
+def pad_to_2048(img: Image.Image) -> Image.Image:
     """Resize long edge to 2048 and pad on gray (127, 127, 127) 2048x2048 canvas."""
     from PIL import Image as PILImage
     from PIL import ImageOps
 
-    buf = io.BytesIO()
-    prepared = ImageOps.pad(
+    return ImageOps.pad(
         flatten_alpha(ImageOps.exif_transpose(img)),
         (2048, 2048),
         method=PILImage.Resampling.BICUBIC,
         color=(127, 127, 127),
     )
-    prepared.save(buf, format="PNG")
+
+
+def png_data_url(img: Image.Image) -> str:
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def encode_pil_2048(img: Image.Image) -> str:
+    """Pad an image to the model's 2048x2048 canvas and encode it as a PNG data URL."""
+    return png_data_url(pad_to_2048(img))
 
 
 def encode_image_2048(image_path: str) -> str:
@@ -142,6 +155,53 @@ def encode_image_bytes_2048(raw_bytes: bytes) -> str:
 
     with PILImage.open(io.BytesIO(raw_bytes)) as img:
         return encode_pil_2048(img)
+
+
+async def public_addresses(host: str, port: int) -> list[str]:
+    """Resolve a host, refusing it if any of its addresses is not on the public internet."""
+    infos = await asyncio.get_running_loop().getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    addresses = list(dict.fromkeys(info[4][0] for info in infos))
+    for address in addresses:
+        ip = ipaddress.ip_address(address)
+        ip = getattr(ip, "ipv4_mapped", None) or ip
+        if ip in _NAT64:
+            ip = ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)
+        if not ip.is_global or ip.is_multicast:
+            raise ValueError(f"{host} resolves to a non-public address.")
+    return addresses
+
+
+class PublicOnlyTransport(httpx.AsyncBaseTransport):
+    """Limits a client to public hosts, so user-supplied URLs can't reach internal services.
+
+    Each hop of a redirect passes through here. The request is sent to the address that was
+    checked rather than to the hostname, so a second DNS lookup can't give a different answer.
+    """
+
+    def __init__(self, inner: httpx.AsyncBaseTransport) -> None:
+        self._inner = inner
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        host = request.url.raw_host.decode("ascii")
+        port = request.url.port or (443 if request.url.scheme == "https" else 80)
+        addresses = await public_addresses(host, port)
+        for i, address in enumerate(addresses):
+            pinned = httpx.Request(
+                request.method,
+                request.url.copy_with(host=address),
+                headers=request.headers,
+                stream=request.stream,
+                extensions={**request.extensions, "sni_hostname": host},
+            )
+            try:
+                return await self._inner.handle_async_request(pinned)
+            except (httpx.ConnectError, httpx.ConnectTimeout):
+                if i == len(addresses) - 1:
+                    raise
+        raise httpx.ConnectError(f"{host} has no addresses.")
+
+    async def aclose(self) -> None:
+        await self._inner.aclose()
 
 
 async def fetch_image_bytes(

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 import time
 import uuid
@@ -15,11 +16,12 @@ from typing import TYPE_CHECKING
 from vectorstream.config import Settings
 from vectorstream.imaging import (
     ImageSource,
+    PublicOnlyTransport,
     encode_image_2048,
     encode_image_bytes_2048,
     fetch_image_bytes,
 )
-from vectorstream.svg_stream import build_live_svg, extract_clean_final_svg
+from vectorstream.svg_stream import SvgStream, extract_clean_final_svg
 
 if TYPE_CHECKING:
     import httpx
@@ -43,6 +45,8 @@ class SlotState:
     in_tokens: int = 0
     out_tokens: int = 0
     ttft: float | None = None
+    queue_time: float = 0.0  # waiting for a free stream; not part of ttft or elapsed
+    prep_time: float = 0.0  # fetching and encoding the image; part of both
     elapsed: float = 0.0
     decode_tps: float = 0.0
     overall_tps: float = 0.0
@@ -107,7 +111,41 @@ class InferenceEngine:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.active_requests = 0
+        # Shared by every batch, so this bounds total load on the server and preprocessing memory.
+        self._request_slots = asyncio.Semaphore(settings.max_concurrency)
         self.settings.output_dir.mkdir(parents=True, exist_ok=True)
+        self.request_log = settings.output_dir / "requests.jsonl"
+
+    async def _run_when_free(self, slot: SlotState, *args) -> None:
+        submitted = time.perf_counter()
+        async with self._request_slots:
+            slot.queue_time = time.perf_counter() - submitted
+            started_at = time.time()
+            try:
+                await self.run_single_slot(slot, *args)
+            finally:
+                self._log_request(slot, started_at)
+
+    def _log_request(self, slot: SlotState, started_at: float) -> None:
+        """Append timings to a log covering every visitor. Nothing identifies them or the image."""
+        if slot.status == "Stopped":
+            outcome = "stopped"
+        else:
+            outcome = "failed" if slot.error or not slot.out_tokens else "completed"
+        record = {
+            "started_at": started_at,
+            "finished_at": time.time(),
+            "outcome": outcome,
+            "valid_svg": slot.is_valid,
+            "queue_sec": slot.queue_time,
+            "prep_sec": slot.prep_time,
+            "ttft_sec": slot.ttft,
+            "elapsed_sec": slot.elapsed,
+            "input_tokens": slot.in_tokens,
+            "output_tokens": slot.out_tokens,
+        }
+        with self.request_log.open("a", encoding="utf-8") as log:
+            log.write(json.dumps(record) + "\n")
 
     async def run_single_slot(
         self,
@@ -124,10 +162,11 @@ class InferenceEngine:
         import httpx as httpx_mod
 
         self.active_requests += 1
-        scope_prefix = f"b{run_uid}_s{slot.idx}_"
         t0 = time.perf_counter()
         first_token_time: float | None = None
         chunks: list[str] = []
+        live = SvgStream(f"b{run_uid}_s{slot.idx}_")
+        parsed_chunks = 0
         chunk_tokens = 0
         last_parse_t = 0.0
         parse_interval = 0.14 if batch_size <= 4 else (0.28 if batch_size <= 10 else 0.42)
@@ -146,7 +185,7 @@ class InferenceEngine:
                 data_url = await asyncio.to_thread(encode_image_2048, source.value)
 
             slot.status = "Prefilling"
-            slot.elapsed = time.perf_counter() - t0
+            slot.elapsed = slot.prep_time = time.perf_counter() - t0
 
             stream = await vllm_client.chat.completions.create(
                 model=self.settings.model_name,
@@ -196,12 +235,11 @@ class InferenceEngine:
 
                 if now - last_parse_t >= parse_interval:
                     slot.raw_text = "".join(chunks)
-                    live_svg, elem_count, layer, _ = build_live_svg(
-                        slot.raw_text, scope_prefix=scope_prefix
-                    )
-                    slot.live_svg = live_svg
-                    slot.elem_count = elem_count
-                    slot.layer = layer
+                    live.feed("".join(chunks[parsed_chunks:]))
+                    parsed_chunks = len(chunks)
+                    slot.live_svg = live.render()
+                    slot.elem_count = live.elem_count
+                    slot.layer = live.layer
                     last_parse_t = now
 
             # Finalize slot
@@ -220,29 +258,25 @@ class InferenceEngine:
             slot.overall_tps = eff_out / slot.elapsed
 
             clean_svg, is_valid = extract_clean_final_svg(slot.raw_text)
-            live_svg, elem_count, layer, _ = build_live_svg(
-                slot.raw_text, scope_prefix=scope_prefix
-            )
-            unscoped_live_svg, _, _, _ = build_live_svg(slot.raw_text, scope_prefix="")
+            live.feed("".join(chunks[parsed_chunks:]))
 
             slot.clean_svg = clean_svg
-            slot.live_svg = live_svg
-            slot.elem_count = elem_count
-            slot.layer = layer
+            slot.live_svg = live.render()
+            slot.elem_count = live.elem_count
+            slot.layer = live.layer
             slot.is_valid = is_valid
 
-            svg_to_save = clean_svg or unscoped_live_svg
-            if svg_to_save:
+            if clean_svg:
                 self.settings.output_dir.mkdir(parents=True, exist_ok=True)
                 stem = _safe_stem(slot.filename, slot.idx + 1)
                 out_file = self.settings.output_dir / f"{stem}_{run_uid}_{slot.idx + 1}.svg"
-                out_file.write_text(svg_to_save, encoding="utf-8")
+                out_file.write_text(clean_svg, encoding="utf-8")
                 slot.file_path = str(out_file)
 
             if is_valid:
                 slot.status = "Valid SVG"
                 slot.status_kind = "done"
-            elif svg_to_save:
+            elif clean_svg:
                 slot.status = "Repaired SVG"
                 slot.status_kind = "warn"
             else:
@@ -284,7 +318,10 @@ class InferenceEngine:
 
         fetch_client = httpx.AsyncClient(
             timeout=httpx.Timeout(60.0, connect=15.0),
-            limits=httpx.Limits(max_connections=64, max_keepalive_connections=32),
+            transport=PublicOnlyTransport(
+                # Connections are pooled by IP, so reuse could cross between hostnames.
+                httpx.AsyncHTTPTransport(limits=httpx.Limits(max_keepalive_connections=0))
+            ),
             follow_redirects=True,
             headers={
                 "User-Agent": "VectorStream/0.1 (+https://github.com/mourdhwajkumar10-ai/vectorstream)",
@@ -305,7 +342,7 @@ class InferenceEngine:
             ) as vllm_client:
                 tasks = [
                     asyncio.create_task(
-                        self.run_single_slot(
+                        self._run_when_free(
                             slot,
                             src,
                             temperature,
@@ -328,6 +365,7 @@ class InferenceEngine:
                     total_in = sum(s.in_tokens for s in slots)
                     total_elems = sum(s.elem_count for s in slots)
                     done_count = sum(1 for s in slots if s.is_done)
+                    running = sum(1 for s in slots if s.status_kind == "live")
                     ttfts = [s.ttft for s in slots if s.ttft is not None]
                     avg_ttft = (sum(ttfts) / len(ttfts)) if ttfts else None
                     active_decodes = [s.decode_tps for s in slots if s.decode_tps > 0]
@@ -370,7 +408,7 @@ class InferenceEngine:
                         break
 
                     yield BatchSnapshot(
-                        status=f"Running {batch_size - done_count} Parallel",
+                        status=f"Running {running} Parallel",
                         status_kind="live",
                         agg_tps=agg_tps,
                         avg_decode_tps=avg_decode_tps,
@@ -393,6 +431,8 @@ class InferenceEngine:
                         if total_chars < 40_000
                         else (0.35 if total_chars < 150_000 else 0.55)
                     )
+                    if total_chars > 400_000:  # every update resends all drawings, to phones too
+                        sleep_dt = 1.0
                     await asyncio.sleep(sleep_dt)
         finally:
             for t in tasks:

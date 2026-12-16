@@ -86,6 +86,17 @@ class TemplateTests(unittest.TestCase):
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;.png", single_html)
         self.assertIn("&lt;boom&gt;", single_html)
 
+    def test_gallery_counts_slots_by_state(self) -> None:
+        states = (("live", "Drawing Live"), ("idle", "Queued"), ("err", "Error"), ("done", "Valid SVG"))
+        slots = [
+            _sample_slot(i, status_kind=kind, status=status)
+            for i, (kind, status) in enumerate((*states, ("warn", "Repaired SVG"), ("warn", "Stopped")))
+        ]
+        page = render_svg_gallery(slots)
+        for group, count in (("drawing", 1), ("queued", 1), ("failed", 2), ("done", 2)):
+            self.assertEqual(page.count(f'data-group="{group}"'), count)
+            self.assertIn(f"{group.capitalize()} <b>{count}</b>", page)
+
     def test_format_code_view_selection_and_streaming_truncation(self) -> None:
         slots = [
             _sample_slot(i, filename=f"img_{i}.png", clean_svg=None, raw_text="x" * 4000)

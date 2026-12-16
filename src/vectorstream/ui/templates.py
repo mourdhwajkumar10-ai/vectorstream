@@ -23,15 +23,13 @@ def render_header_html(model_name: str, max_concurrency: int) -> str:
     """Render the studio header bar with active model and concurrency badge."""
     return f"""
     <div class="vs-header">
-      <div>
-        <div class="vs-title-row">
-          <h1 class="vs-title">VectorStream Studio</h1>
-          <span class="vs-badge">{html.escape(model_name)} · up to {max_concurrency} streams</span>
-        </div>
-        <p class="vs-sub">
-          Submit image URLs, batch uploads, or a clipboard snapshot to stream live vector graphics in parallel via vLLM continuous batching and PagedAttention.
-        </p>
-      </div>
+      <h1 class="vs-brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true"><path d="M3 18 C8 4 16 20 21 6"/><circle cx="21"
+          cy="6" r="2" fill="#FF5A1F" stroke="none"/></svg>
+        Vector Stream
+      </h1>
+      <span class="vs-badge">{html.escape(model_name)} · up to {max_concurrency} streams</span>
     </div>
     """
 
@@ -51,53 +49,50 @@ def render_metrics_html(
     active_jobs: int = 0,
     max_concurrency: int = 32,
 ) -> str:
-    """Render the five-card telemetry bar."""
+    """Render the status line and headline numbers."""
     badge_cls = _STATUS_CLASSES.get(status_kind, "vs-idle")
     ttft_str = f"{avg_ttft:.2f}s" if avg_ttft is not None else "—"
-    batch_sub = (
-        f"Batch {done_count}/{batch_size} done · GPU jobs {active_jobs}/{max_concurrency}"
-        if batch_size > 0
-        else f"GPU jobs {active_jobs} / {max_concurrency}"
-    )
+    jobs = f"{active_jobs} of {max_concurrency} streams in use by everyone"
+    batch_sub = f"Batch {done_count}/{batch_size} · {jobs}" if batch_size > 0 else jobs
     canvas_noun = "canvas" if batch_size == 1 else "canvases"
-
+    stats = (
+        ("Throughput", f"{agg_tps:,.0f}", "tok/s", f"{avg_decode_tps:.1f} per stream"),
+        ("Tokens out", f"{out_tokens:,}", "", f"{in_tokens:,} prompt in"),
+        ("Wall time", f"{elapsed:.1f}", "s", f"First token {ttft_str} avg"),
+        ("Live shapes", f"{total_elems:,}", "", f"{batch_size} SVG {canvas_noun}"),
+    )
+    cells = "".join(
+        f"""
+      <div>
+        <div class="vs-metric-label">{label}</div>
+        <div class="vs-metric-val">{value}<span class="vs-unit">{unit}</span></div>
+        <div class="vs-metric-sub">{sub}</div>
+      </div>"""
+        for label, value, unit, sub in stats
+    )
     return f"""
     <div class="vs-metrics-grid">
-      <div class="vs-metric-card">
-        <div class="vs-metric-label">Status</div>
-        <div class="vs-metric-val"><span class="vs-status-pill {badge_cls}">{html.escape(status)}</span></div>
-        <div class="vs-metric-sub">{html.escape(batch_sub)}</div>
-      </div>
-      <div class="vs-metric-card">
-        <div class="vs-metric-label">Aggregate throughput</div>
-        <div class="vs-metric-val">{agg_tps:.1f} <span class="vs-unit">tok/s</span></div>
-        <div class="vs-metric-sub">Avg stream: {avg_decode_tps:.1f} tok/s</div>
-      </div>
-      <div class="vs-metric-card">
-        <div class="vs-metric-label">Tokens served</div>
-        <div class="vs-metric-val">{out_tokens:,} <span class="vs-unit">out</span></div>
-        <div class="vs-metric-sub">Prompt: {in_tokens:,} in</div>
-      </div>
-      <div class="vs-metric-card">
-        <div class="vs-metric-label">Wall time</div>
-        <div class="vs-metric-val">{elapsed:.1f}<span class="vs-unit">s</span></div>
-        <div class="vs-metric-sub">Avg TTFT: {ttft_str}</div>
-      </div>
-      <div class="vs-metric-card">
-        <div class="vs-metric-label">Live shapes</div>
-        <div class="vs-metric-val">{total_elems:,}</div>
-        <div class="vs-metric-sub">{batch_size} SVG {canvas_noun}</div>
-      </div>
+      <div class="vs-status-line">
+        <span class="vs-status-pill {badge_cls}"><span class="vs-dot"></span>{html.escape(status)}</span>
+        <span>{batch_sub}</span>
+      </div>{cells}
     </div>
     """
+
+
+def _group(slot: dict) -> str:
+    """Which filter a slot belongs to."""
+    if slot["status_kind"] == "live":
+        return "drawing"
+    if slot["status_kind"] == "idle":
+        return "queued"
+    return "failed" if slot["status_kind"] == "err" or slot["status"] == "Stopped" else "done"
 
 
 def render_svg_gallery(
     slots: list[dict],
     bg_mode: str = "White",
-    empty_msg: str = (
-        "Add image URLs, upload files, or paste a snapshot, then run parallel SVG generation."
-    ),
+    empty_msg: str = "Add image URLs or files, then press Generate to watch them being drawn.",
 ) -> str:
     """Render single or multi-card live SVG preview stages."""
     bg_class = _BG_CLASSES.get(bg_mode, "vs-bg-white")
@@ -110,49 +105,49 @@ def render_svg_gallery(
 
     single_mode = len(slots) == 1
     grid_cls = "vs-grid vs-grid-single" if single_mode else "vs-grid vs-grid-multi"
+    stage_cls = "vs-card-stage-single" if single_mode else "vs-card-stage-multi"
     cards: list[str] = []
+    groups = [_group(s) for s in slots]
 
-    for s in slots:
-        streaming = not s["is_done"] and s["status_kind"] == "live"
-        live_cls = "vs-card-live" if streaming else ""
+    for s, group in zip(slots, groups, strict=True):
         pill_cls = _STATUS_CLASSES.get(s["status_kind"], "vs-idle")
-        dot = '<span class="vs-pulse-dot"></span>' if streaming else ""
-        layer_txt = f" · Layer {html.escape(s['layer'])}" if s.get("layer") else ""
-        ttft_txt = f" · TTFT {s['ttft']:.2f}s" if s.get("ttft") is not None else ""
-        stats_line = (
-            f"{s['decode_tps']:.1f} tok/s · {s['out_tokens']:,} tok · "
-            f"{s['elem_count']:,} shapes · {s['elapsed']:.1f}s{ttft_txt}{layer_txt}"
-        )
-
+        stats_line = f"{s['elem_count']:,} shapes · {s['decode_tps']:.0f} tok/s · {s['elapsed']:.1f}s"
         if s.get("live_svg"):
             body_html = f'<div class="vs-svg-inner">{s["live_svg"]}</div>'
         else:
             placeholder = s.get("error") or (
-                f"{s['status']}..." if streaming else "Waiting to start..."
+                "Waiting for a free stream" if group == "queued" else s["status"]
             )
             body_html = f'<div class="vs-stage-empty">{html.escape(placeholder)}</div>'
 
-        card_stage_cls = "vs-card-stage-single" if single_mode else "vs-card-stage-multi"
         title_tip = s.get("source_desc") or s["filename"]
         cards.append(
             f"""
-            <div class="vs-card {live_cls}">
-              <div class="vs-card-head">
-                <div class="vs-card-title" title="{html.escape(title_tip)}">
-                  <span class="vs-idx">#{s['idx'] + 1}</span>
-                  {html.escape(s['filename'])}
-                </div>
-                <span class="vs-status-pill {pill_cls}">{dot}{html.escape(s['status'])}</span>
-              </div>
-              <div class="vs-card-stats">{stats_line}</div>
-              <div class="vs-card-stage {card_stage_cls} {bg_class}">
+            <article class="vs-card" data-group="{group}">
+              <div class="vs-card-stage {stage_cls} {bg_class}">
                 {body_html}
+                <span class="vs-bar vs-bar-{group}"></span>
               </div>
-            </div>
+              <div class="vs-card-foot">
+                <div class="vs-card-text">
+                  <div class="vs-card-title" title="{html.escape(title_tip)}">#{s["idx"] + 1} {html.escape(s["filename"])}</div>
+                  <div class="vs-card-stats">{stats_line}</div>
+                </div>
+                <span class="vs-status-pill {pill_cls}"><span class="vs-dot"></span>{html.escape(s["status"])}</span>
+              </div>
+            </article>
             """
         )
 
-    return f'<div class="{grid_cls}">{"".join(cards)}</div>'
+    counts = [(name, groups.count(name)) for name in ("done", "drawing", "queued", "failed")]
+    strip = "".join(
+        f'<span class="vs-strip-{name}" style="flex:{count}"></span>' for name, count in counts if count
+    )
+    legend = "".join(f"<span>{name.capitalize()} <b>{count}</b></span>" for name, count in counts)
+    return (
+        f'<div class="vs-strip">{strip}</div><div class="vs-counts">{legend}</div>'
+        f'<div class="{grid_cls}">{"".join(cards)}</div>'
+    )
 
 
 def format_code_view(

@@ -83,6 +83,14 @@ esac
 echo "Starting vLLM V1 server (profile=$PROFILE, model=$MODEL, port=$PORT)"
 
 export VLLM_USE_V2_MODEL_RUNNER="${VLLM_USE_V2_MODEL_RUNNER:-0}"
+# Enables VectorStream's vLLM plugin (single 2048x2048 view). Without it vLLM would silently
+# tile images at 640px, so refuse to start if the plugin is not installed next to vLLM.
+export VECTORSTREAM_VLLM_2048=1
+if ! python -c 'from importlib.metadata import entry_points as e; e(group="vllm.general_plugins")["vectorstream_2048"]' 2>/dev/null; then
+  echo "VectorStream's vLLM plugin is missing. In vLLM's environment, run: pip install --no-deps -e ." >&2
+  exit 1
+fi
+
 export TRITON_ALLOW_NON_CONSTEXPR_GLOBALS="${TRITON_ALLOW_NON_CONSTEXPR_GLOBALS:-1}"
 
 if [[ -n "${VIRTUAL_ENV:-}" ]]; then

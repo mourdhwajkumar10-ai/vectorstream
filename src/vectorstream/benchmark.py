@@ -1,20 +1,30 @@
-"""Headless AsyncOpenAI parallel throughput and latency benchmark CLI."""
+"""Headless throughput and latency benchmark CLI.
+
+Runs one parallel batch by default. `--sweep` instead holds a series of concurrency levels, with
+cold and warm caches measured separately, to find where the server saturates.
+"""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
 import json
+import secrets
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from vectorstream.config import Settings
-from vectorstream.imaging import encode_image_2048
+from vectorstream.imaging import encode_image_2048, pad_to_2048, png_data_url
 from vectorstream.svg_stream import extract_clean_final_svg
 
 if TYPE_CHECKING:
     from openai import AsyncOpenAI
+    from PIL import Image
+
+# A level that adds less throughput than this over the best so far is treated as saturated.
+_MEANINGFUL_GAIN = 1.05
 
 
 def _percentile(sorted_vals: list[float], pct: float) -> float:
@@ -29,17 +39,14 @@ def _percentile(sorted_vals: list[float], pct: float) -> float:
     return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
 
 
-async def infer_one(
+async def _stream_request(
     client: AsyncOpenAI,
-    req_id: int,
-    image_path: str,
+    data_url: str,
     model_name: str,
     temperature: float,
     max_tokens: int,
-    out_dir: Path,
 ) -> dict:
-    """Run a single streaming Image-to-SVG request and collect latency/token metrics."""
-    data_url = await asyncio.to_thread(encode_image_2048, image_path)
+    """Stream one request to completion and time it."""
     t0 = time.perf_counter()
     first_token_time: float | None = None
     chunks: list[str] = []
@@ -74,19 +81,43 @@ async def infer_one(
 
     elapsed = time.perf_counter() - t0
     ttft = (first_token_time - t0) if first_token_time else elapsed
+    return {
+        "text": "".join(chunks),
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "ttft": ttft,
+        "elapsed": elapsed,
+    }
+
+
+async def infer_one(
+    client: AsyncOpenAI,
+    req_id: int,
+    image_path: str,
+    model_name: str,
+    temperature: float,
+    max_tokens: int,
+    out_dir: Path,
+) -> dict:
+    """Run a single streaming Image-to-SVG request and collect latency/token metrics."""
+    data_url = await asyncio.to_thread(encode_image_2048, image_path)
+    result = await _stream_request(client, data_url, model_name, temperature, max_tokens)
+    raw_text, ttft, elapsed = result["text"], result["ttft"], result["elapsed"]
+    output_tokens = result["output_tokens"]
     decode_time = max(elapsed - ttft, 1e-6)
-    raw_text = "".join(chunks)
     svg, is_valid = extract_clean_final_svg(raw_text)
 
     (out_dir / f"req_{req_id}_raw.txt").write_text(raw_text, encoding="utf-8")
+    svg_path = out_dir / f"req_{req_id}.svg"
     if svg:
-        (out_dir / f"req_{req_id}.svg").write_text(svg, encoding="utf-8")
+        svg_path.write_text(svg, encoding="utf-8")
 
     return {
         "req_id": req_id,
         "image": image_path,
+        "svg_path": str(svg_path) if svg else None,
         "valid_svg": is_valid,
-        "input_tokens": input_tokens,
+        "input_tokens": result["input_tokens"],
         "output_tokens": output_tokens,
         "ttft_sec": round(ttft, 3),
         "elapsed_sec": round(elapsed, 3),
@@ -143,6 +174,7 @@ async def run_parallel_benchmark(
 
     summary = {
         "concurrency": len(image_paths),
+        "max_tokens": max_tokens,
         "valid_svgs": valid_count,
         "total_input_tokens": total_in,
         "total_output_tokens": total_out,
@@ -166,6 +198,171 @@ async def run_parallel_benchmark(
     report_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"Saved SVGs to {out_dir}/ and metrics to {report_path}")
     return summary
+
+
+def uncached_copy(image: Image.Image) -> Image.Image:
+    """Copy an image with two random pixels, so no server-side cache can recognize it."""
+    copy = image.copy()
+    for x in (0, 1):
+        copy.putpixel((x, 0), tuple(secrets.token_bytes(3)))
+    return copy
+
+
+def saturation_point(rows: list[dict]) -> int | None:
+    """The concurrency beyond which throughput stopped improving, or None if it never did."""
+    if not rows:
+        return None
+    best = rows[0]
+    for row in rows[1:]:
+        if row["output_tokens_per_sec"] < best["output_tokens_per_sec"] * _MEANINGFUL_GAIN:
+            return best["concurrency"]
+        best = row
+    return None
+
+
+def _percentiles(values: list[float]) -> dict[str, float]:
+    ordered = sorted(values)
+    return {f"p{p}": round(_percentile(ordered, p / 100), 4) for p in (50, 90, 95, 99)}
+
+
+async def _run_level(
+    client: AsyncOpenAI,
+    data_urls: list[str],
+    concurrency: int,
+    cache: str,
+    model_name: str,
+    temperature: float,
+    max_tokens: int,
+) -> dict:
+    """Send every request while keeping exactly `concurrency` of them in flight."""
+    pending = iter(data_urls)
+    results: list[dict] = []
+    errors: list[str] = []
+
+    async def worker() -> None:
+        for data_url in pending:
+            try:
+                results.append(
+                    await _stream_request(client, data_url, model_name, temperature, max_tokens)
+                )
+            except Exception as exc:
+                errors.append(f"{type(exc).__name__}: {exc}")
+
+    t0 = time.perf_counter()
+    await asyncio.gather(*(worker() for _ in range(concurrency)))
+    wall = time.perf_counter() - t0
+    if not results:
+        raise RuntimeError(f"At concurrency {concurrency}, every request failed: {errors[0]}")
+
+    return {
+        "cache": cache,
+        "concurrency": concurrency,
+        "requests": len(data_urls),
+        "errors": len(errors),
+        "first_error": errors[0] if errors else None,
+        "wall_clock_sec": round(wall, 3),
+        "output_tokens_per_sec": round(sum(r["output_tokens"] for r in results) / wall, 2),
+        "ttft_sec": _percentiles([r["ttft"] for r in results]),
+        # Per request rather than per chunk, since a chunk may carry more than one token.
+        "tpot_ms": _percentiles(
+            [
+                1000 * (r["elapsed"] - r["ttft"]) / (r["output_tokens"] - 1)
+                for r in results
+                if r["output_tokens"] > 1
+            ]
+        ),
+        "e2e_sec": _percentiles([r["elapsed"] for r in results]),
+    }
+
+
+async def run_sweep(
+    image_paths: list[str],
+    levels: list[int],
+    requests_per_level: int,
+    base_url: str,
+    api_key: str,
+    model_name: str,
+    temperature: float,
+    max_tokens: int,
+    report_path: Path,
+) -> dict:
+    """Measure latency percentiles at each concurrency level, cold cache then warm cache."""
+    from openai import AsyncOpenAI
+    from PIL import Image
+
+    if max(levels) > requests_per_level:
+        raise ValueError(
+            f"Concurrency {max(levels)} needs at least that many requests per level, "
+            f"but --requests is {requests_per_level}."
+        )
+    images = []
+    for path in image_paths:
+        with Image.open(path) as img:
+            images.append(pad_to_2048(img))
+    warm_urls = [png_data_url(img) for img in images]
+    request = (model_name, temperature, max_tokens)
+    rows: list[dict] = []
+
+    def save_report() -> dict:
+        report = {
+            "measured_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "model": model_name,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "images": [Path(p).name for p in image_paths],
+            "saturation_concurrency": {
+                cache: saturation_point([r for r in rows if r["cache"] == cache])
+                for cache in ("cold", "warm")
+            },
+            "levels": rows,
+        }
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        return report
+
+    print(
+        f"{'Cache':<6} {'Conc':>4} {'Reqs':>5} {'Err':>4} {'Tok/s':>9}  "
+        f"{'TTFT s p50/p90/p95/p99':<28} {'TPOT ms p50/p90/p95/p99':<28} "
+        "E2E s p50/p90/p95/p99"
+    )
+    # Retries would hide failures and inflate latency.
+    async with AsyncOpenAI(
+        base_url=base_url, api_key=api_key, timeout=6000, max_retries=0
+    ) as client:
+        for cache in ("cold", "warm"):
+            if cache == "warm":
+                for url in warm_urls:
+                    await _stream_request(client, url, model_name, temperature, 1)
+            for level in levels:
+                # Encoded before the clock starts so client CPU doesn't count as server latency.
+                if cache == "warm":
+                    urls = [warm_urls[i % len(warm_urls)] for i in range(requests_per_level)]
+                else:
+                    urls = [
+                        await asyncio.to_thread(
+                            lambda img: png_data_url(uncached_copy(img)), images[i % len(images)]
+                        )
+                        for i in range(requests_per_level)
+                    ]
+                row = await _run_level(client, urls, level, cache, *request)
+                rows.append(row)
+                report = save_report()  # after every level, so a later failure loses nothing
+                cells = [
+                    "/".join(f"{v:.2f}" for v in row[m].values())
+                    for m in ("ttft_sec", "tpot_ms", "e2e_sec")
+                ]
+                print(
+                    f"{cache:<6} {level:>4} {row['requests']:>5} {row['errors']:>4} "
+                    f"{row['output_tokens_per_sec']:>9.1f}  {cells[0]:<28} {cells[1]:<28} {cells[2]}"
+                )
+
+    for cache, level in report["saturation_concurrency"].items():
+        found = f"saturates at concurrency {level}" if level else "did not saturate; raise --sweep"
+        print(f"{cache} cache: {found}")
+    if requests_per_level < 100:
+        print("Note: p99 is not meaningful with fewer than 100 requests per level.")
+    print(f"Saved metrics to {report_path}")
+    return report
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -192,6 +389,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Repeat the provided image list N times to test higher concurrency.",
     )
     parser.add_argument(
+        "--sweep",
+        type=lambda text: [int(level) for level in text.split(",")],
+        metavar="1,2,4,...",
+        help="Measure these concurrency levels with cold and warm caches. Replaces --repeat.",
+    )
+    parser.add_argument(
+        "--requests",
+        type=int,
+        default=100,
+        help="Requests per concurrency level in a sweep (default: 100, the minimum for p99).",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=Path("outputs/bench_svgs"),
@@ -208,6 +417,21 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
+    if args.sweep:
+        asyncio.run(
+            run_sweep(
+                image_paths=args.images,
+                levels=args.sweep,
+                requests_per_level=args.requests,
+                base_url=args.base_url,
+                api_key=args.api_key,
+                model_name=args.model,
+                temperature=args.temperature,
+                max_tokens=args.max_tokens,
+                report_path=args.report,
+            )
+        )
+        return
     expanded = args.images * max(1, args.repeat)
     asyncio.run(
         run_parallel_benchmark(

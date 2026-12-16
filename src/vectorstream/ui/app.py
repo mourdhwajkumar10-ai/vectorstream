@@ -16,10 +16,22 @@ from vectorstream.ui.templates import (
 )
 
 PRESET_TEMPS: dict[str, float] = {
-    "CAD / Floor Plan / Diagram (0.0)": 0.0,
-    "Logo / Illustration (0.2)": 0.2,
-    "Photo / Scene (0.6)": 0.6,
+    "CAD, invoices, diagrams": 0.0,
+    "Logos and illustration": 0.2,
+    "Photos and scenes": 0.6,
 }
+
+# The design has no dark variant. Gradio adds the class on load and when the system theme changes.
+_FORCE_LIGHT_JS = """() => {
+    const lighten = () => document.body.classList.contains('dark')
+        && document.body.classList.remove('dark');
+    new MutationObserver(lighten).observe(document.body, { attributeFilter: ['class'] });
+    lighten();
+}"""
+_FILTER_JS = """(choice) => {
+    document.querySelector('.vs-main').dataset.vsFilter = choice;
+    return choice;
+}"""
 
 _STYLES_PATH = Path(__file__).with_name("styles.css")
 
@@ -117,94 +129,97 @@ def build_demo(settings: Settings | None = None):
             [],
         )
 
-    with gr.Blocks(title="VectorStream Studio") as demo:
+    with gr.Blocks(title="Vector Stream") as demo:
         batch_state = gr.State([])
         gr.HTML(render_header_html(cfg.model_name, cfg.max_concurrency))
 
         with gr.Row():
-            with gr.Column(scale=4, min_width=310):
-                urls_in = gr.Textbox(
-                    label="Image URLs (one per line or comma-separated)",
-                    placeholder="https://example.com/floorplan.png\nhttps://example.com/diagram.jpg\nhttps://example.com/illustration.webp",
-                    lines=6,
-                    max_lines=14,
-                )
-
-                with gr.Row():
-                    generate_btn = gr.Button(
-                        "Generate SVGs (Parallel)", variant="primary", scale=3
-                    )
-                    stop_btn = gr.Button("Stop", variant="stop", scale=1)
-                    clear_btn = gr.Button("Clear", scale=1)
-
-                with gr.Accordion("Upload Files, Clipboard Paste, or Camera", open=False):
-                    multi_files_in = gr.File(
-                        file_count="multiple",
-                        file_types=["image"],
-                        type="filepath",
-                        label="Batch Multi-Upload",
-                    )
-                    single_img_in = gr.Image(
-                        type="filepath",
-                        sources=["clipboard", "upload", "webcam"],
-                        label="Quick Paste (Ctrl+V) / Camera / Single Image",
-                        height=230,
-                    )
+            with gr.Column(scale=1, min_width=300, elem_classes="vs-side"):
+                gr.Markdown("## Sources", elem_classes="vs-heading")
+                with gr.Tabs():
+                    with gr.Tab("URLs"):
+                        urls_in = gr.Textbox(
+                            show_label=False,
+                            placeholder="Paste image URLs, one per line",
+                            lines=5,
+                            max_lines=14,
+                        )
+                    with gr.Tab("Upload"):
+                        multi_files_in = gr.File(
+                            file_count="multiple",
+                            file_types=["image"],
+                            type="filepath",
+                            show_label=False,
+                            height=200,
+                        )
+                    with gr.Tab("Paste / Camera"):
+                        single_img_in = gr.Image(
+                            type="filepath",
+                            sources=["clipboard", "upload", "webcam"],
+                            show_label=False,
+                            height=230,
+                        )
 
                 preset = gr.Radio(
                     choices=list(PRESET_TEMPS.keys()),
-                    value="CAD / Floor Plan / Diagram (0.0)",
-                    label="Content Preset",
+                    value="CAD, invoices, diagrams",
+                    label="What are you tracing?",
+                    elem_classes="vs-presets",
+                )
+                temp_slider = gr.Slider(
+                    minimum=0.0, maximum=1.0, step=0.05, value=0.0, label="Temperature"
+                )
+                max_tokens_slider = gr.Slider(
+                    minimum=1024, maximum=30000, step=512, value=30000, label="Max tokens"
                 )
 
+                generate_btn = gr.Button(
+                    "Generate SVGs", variant="primary", elem_classes="vs-btn vs-btn-main"
+                )
                 with gr.Row():
-                    temp_slider = gr.Slider(
-                        minimum=0.0,
-                        maximum=1.0,
-                        step=0.05,
-                        value=0.0,
-                        label="Temperature",
-                    )
-                    max_tokens_slider = gr.Slider(
-                        minimum=1024,
-                        maximum=30000,
-                        step=512,
-                        value=30000,
-                        label="Max Tokens",
-                    )
+                    stop_btn = gr.Button("Stop", min_width=80, elem_classes="vs-btn")
+                    clear_btn = gr.Button("Clear", min_width=80, elem_classes="vs-btn")
 
                 bg_radio = gr.Radio(
                     choices=["White", "Checkerboard", "Dark"],
                     value="White",
-                    label="Canvas Background",
+                    label="Canvas background",
+                    elem_classes="vs-filter",
                 )
-
                 download_files = gr.File(
-                    file_count="multiple",
-                    label="Download SVGs (Batch ZIP + Individual .SVG)",
-                    interactive=False,
+                    file_count="multiple", label="Download SVGs", interactive=False
                 )
 
-            with gr.Column(scale=8, min_width=320):
+            with gr.Column(scale=3, min_width=320, elem_classes="vs-main"):
                 metrics_out = gr.HTML(
                     value=render_metrics_html(max_concurrency=cfg.max_concurrency)
                 )
+                show_radio = gr.Radio(
+                    choices=["All", "Drawing", "Done", "Queued", "Failed"],
+                    value="All",
+                    show_label=False,
+                    container=False,
+                    elem_classes="vs-filter",
+                )
                 svg_gallery = gr.HTML(value=render_svg_gallery([]))
-                code_selector = gr.Dropdown(
-                    choices=["All SVGs (combined)"],
-                    value="All SVGs (combined)",
-                    label="Inspect SVG Source",
-                    interactive=True,
-                )
-                live_code = gr.Code(
-                    language="html",
-                    label="Live SVG Markup",
-                    lines=14,
-                    max_lines=22,
-                    interactive=False,
-                    buttons=["copy", "download"],
-                )
+                with gr.Accordion("SVG source", open=False):
+                    code_selector = gr.Dropdown(
+                        choices=["All SVGs (combined)"],
+                        value="All SVGs (combined)",
+                        label="Image",
+                        interactive=True,
+                    )
+                    live_code = gr.Code(
+                        language="html",
+                        show_label=False,
+                        lines=14,
+                        max_lines=22,
+                        interactive=False,
+                        buttons=["copy", "download"],
+                    )
 
+        # Runs in the browser, so it keeps working while the gallery is being streamed.
+        show_radio.change(fn=None, js=_FILTER_JS, inputs=[show_radio], outputs=[show_radio])
         preset.change(fn=apply_preset, inputs=[preset], outputs=[temp_slider], queue=False)
         bg_radio.change(
             fn=update_bg, inputs=[batch_state, bg_radio], outputs=[svg_gallery], queue=False
@@ -274,8 +289,17 @@ def launch_app(
         server_port=cfg.port,
         inline=False,
         prevent_thread_lock=prevent_thread_lock,
-        theme=gr.themes.Soft(),
+        theme=gr.themes.Base(
+            font=[gr.themes.GoogleFont("Geist"), "system-ui", "sans-serif"],
+            font_mono=[gr.themes.GoogleFont("Geist Mono"), "ui-monospace", "monospace"],
+        ).set(
+            body_background_fill="#F6F6F3",
+            body_background_fill_dark="#F6F6F3",
+            color_accent="#16181D",
+            slider_color="#16181D",
+        ),
         css=load_styles(),
+        js=_FORCE_LIGHT_JS,
         allowed_paths=[str(cfg.output_dir)],
     )
     print(f"Local URL:  {local_url}")
